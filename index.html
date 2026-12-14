@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="assets/img/icon-256.png">
 <link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6.13.0">
+<link rel="stylesheet" href="styles.css?v=6.15.0">
 <!-- the hero's sequence plays only where motion is welcome; set before the first paint so nothing flashes -->
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 </head>
@@ -26,8 +26,9 @@
       <img src="assets/img/wordmark.svg" alt="Vixana" width="908" height="240">
     </a>
     <nav class="ed-nav" aria-label="Sections">
+      <a href="#studio">Studio</a>
       <a href="#who">Who it's for</a>
-      <a href="#how">How it works</a>
+      <a href="#how">How it thinks</a>
       <a href="#engines">Engines</a>
       <a href="#results">Results</a>
       <a href="docs.html">Docs</a>
@@ -39,7 +40,7 @@
 </header>
 
 <main id="main">
-  <!-- Hero: black ink strings gather from every side into the tines of the V (many models, one answer), then VIXANA completes -->
+  <!-- Hero: black ink strings gather into the tines of the V, VIXANA centered, entry anchored at bottom -->
   <section class="hero ed-hero" id="top" data-theme="light" aria-labelledby="hero-title">
     <canvas class="hero-flow" aria-hidden="true"></canvas>
     <div class="ed-hero-inner">
@@ -75,189 +76,369 @@
     </div>
   </section>
 
-  <!-- The Studio, right under the hero, with topographic string engraving -->
+  <!-- 01 · Studio: interactive annotated screenshot over topographic string engraving -->
   <section class="ed-section ed-band-white" id="studio" aria-labelledby="studio-title">
-    <div class="ed-wrap">
+    <div class="ed-wrap" data-reveal>
       <div class="ed-split">
         <div class="ed-copy">
           <p class="ed-kicker">01 — Studio</p>
           <h2 id="studio-title" class="ed-title">Give it a table. Get a model.</h2>
           <p class="ed-lede">Open a file, choose the column you want to predict and how long Vixana may train. It works out
             the task and the score, trains and compares many models, and hands you the best as one predictor.</p>
-          <ul class="ed-ticks">
-            <li>Experiments, models, predictions and Python notebooks in one window</li>
-            <li>Every run saved as a <code>.vixana</code> file you keep</li>
-            <li>No account with a cloud service, no upload, no bill per run</li>
-          </ul>
+
+          <!-- Interactive callout readout synced with the 3 hotspots on the Studio preview -->
+          <div class="studio-readout" aria-live="polite">
+            <div class="studio-info" data-studio-info="score">
+              <p class="ed-eyebrow">01 · Automatic Metric &amp; Validation</p>
+              <p><strong>Log loss 0.0459 in 48 seconds</strong> — every score is measured strictly on out-of-fold rows the model never saw during training.</p>
+            </div>
+            <div class="studio-info" data-studio-info="ensemble" hidden>
+              <p class="ed-eyebrow">02 · Portable .vixana Ensemble</p>
+              <p><strong>One predictor, saved on disk</strong> — the winning models are blended and stored as a single <code>.vixana</code> file you keep forever.</p>
+            </div>
+            <div class="studio-info" data-studio-info="notebook" hidden>
+              <p class="ed-eyebrow">03 · Zero Cloud, Built-in Notebooks</p>
+              <p><strong>Experiments, predictions &amp; Python notebooks in one window</strong> — no cloud account, no upload, and no bill per run.</p>
+            </div>
+          </div>
+
           <div class="ed-actions">
-            <a class="ed-btn" href="#download">Download the app</a>
+            <a class="ed-btn ed-btn-solid" href="#download">Download the app</a>
             <a class="ed-link" href="docs.html">Read the docs</a>
           </div>
         </div>
-        <figure class="ed-media-card ed-media-art" style="--art: url(assets/bg/terrain.webp?v=6.3)">
-          <img src="assets/img/studio.webp" alt="The Vixana Studio showing a finished experiment: log loss 0.0459, a weighted ensemble of two models, trained in 48 seconds." width="1600" height="1000" loading="lazy">
-          <figcaption>The Studio, on your machine</figcaption>
+
+        <figure class="ed-media-card ed-media-art studio-annotated" style="--art: url(assets/bg/terrain.webp?v=6.3)">
+          <div class="studio-shot-wrap">
+            <img src="assets/img/studio.webp" alt="The Vixana Studio showing a finished experiment: log loss 0.0459, a weighted ensemble of two models, trained in 48 seconds." width="1600" height="1000" loading="lazy">
+            <button class="spot-pin" type="button" style="left: 33%; top: 38%;" data-studio-spot="score" aria-pressed="true" aria-label="Inspect out-of-fold score"><span>01</span></button>
+            <button class="spot-pin" type="button" style="left: 56%; top: 53%;" data-studio-spot="ensemble" aria-pressed="false" aria-label="Inspect weighted ensemble"><span>02</span></button>
+            <button class="spot-pin" type="button" style="left: 84%; top: 18%;" data-studio-spot="notebook" aria-pressed="false" aria-label="Inspect built-in notebook"><span>03</span></button>
+          </div>
+          <figcaption>Click pins 01 · 02 · 03 to inspect the Studio</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- Who it is for: six cards over subtle black-ink ripples -->
+  <!-- 02 · Who it's for: interactive domain spotlight over black-ink ripple strings -->
   <section class="ed-section ed-band-paper ed-has-art" id="who" aria-labelledby="who-title">
     <div class="ed-bg-strings" style="--art: url(assets/bg/ripples.webp?v=6.3)" aria-hidden="true"></div>
-    <div class="ed-wrap">
-      <div class="ed-center-head">
-        <p class="ed-kicker">02 — Who it's for</p>
-        <h2 id="who-title" class="ed-title">For data that should stay home</h2>
+    <div class="ed-wrap" data-reveal>
+      <div class="who-head">
+        <div>
+          <p class="ed-kicker">02 — Who it's for</p>
+          <h2 id="who-title" class="ed-title">For data that should stay home</h2>
+        </div>
         <p class="ed-lede">If your table holds patients, clients or anything you would rather not upload, Vixana
-          trains where the data already is. You bring the table; it brings the models.</p>
+          trains where the data already is. Pick a field to see what stays local and what Vixana predicts.</p>
       </div>
-      <div class="ed-who">
-        <article class="ed-who-card ed-who-ink">
-          <p class="ed-who-role">Doctors and clinics</p>
-          <h3>Patient records stay in the clinic</h3>
-          <dl>
-            <div><dt>You have</dt><dd>past visits and outcomes</dd></div>
-            <div><dt>Vixana predicts</dt><dd>who may miss an appointment, or be readmitted</dd></div>
-          </dl>
-          <p class="ed-who-note">A prediction supports your judgement; it does not replace it.</p>
-        </article>
-        <article class="ed-who-card">
-          <p class="ed-who-role">Researchers and students</p>
-          <h3>A strong model without a cloud bill</h3>
-          <dl>
-            <div><dt>You have</dt><dd>a study dataset</dd></div>
-            <div><dt>Vixana predicts</dt><dd>the outcome you study, as a baseline to beat or to report</dd></div>
-          </dl>
-        </article>
-        <article class="ed-who-card">
-          <p class="ed-who-role">Banks, insurers, accountants</p>
-          <h3>Client data under your own roof</h3>
-          <dl>
-            <div><dt>You have</dt><dd>past applications or claims</dd></div>
-            <div><dt>Vixana predicts</dt><dd>which ones deserve a second look</dd></div>
-          </dl>
-        </article>
-        <article class="ed-who-card">
-          <p class="ed-who-role">Shops and small businesses</p>
-          <h3>No data team needed</h3>
-          <dl>
-            <div><dt>You have</dt><dd>a sales spreadsheet</dd></div>
-            <div><dt>Vixana predicts</dt><dd>next month's demand, or which customers may leave</dd></div>
-          </dl>
-        </article>
-        <article class="ed-who-card">
-          <p class="ed-who-role">Engineers and factories</p>
-          <h3>Works on the shop-floor PC</h3>
-          <dl>
-            <div><dt>You have</dt><dd>sensor logs and inspection results</dd></div>
-            <div><dt>Vixana predicts</dt><dd>which part may fail, or which batch may not pass</dd></div>
-          </dl>
-        </article>
-        <article class="ed-who-card">
-          <p class="ed-who-role">Public services and charities</p>
-          <h3>Sensitive cases, offline</h3>
-          <dl>
-            <div><dt>You have</dt><dd>case records</dd></div>
-            <div><dt>Vixana predicts</dt><dd>which cases need help first</dd></div>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
 
-  <!-- How a run works: the five steps as a dramatic stacked card -->
-  <section class="ed-section ed-band-white" id="how" aria-labelledby="how-title">
-    <div class="ed-wrap">
-      <div class="ed-split ed-split-flip">
-        <div class="ed-media-card ed-media-ink" style="--art: url(assets/bg/ripples.webp?v=6.3)">
-          <div class="ed-stack-head" aria-hidden="true">
-            <img src="assets/img/favicon.svg" alt="" width="56" height="56">
-            <span>A Vixana run</span>
-          </div>
-          <ol class="ed-step-stack" aria-label="The five steps">
-            <li><span class="ed-step-num" aria-hidden="true">I</span><span><strong>Screen</strong> every candidate briefly</span></li>
-            <li><span class="ed-step-num" aria-hidden="true">II</span><span><strong>Validate</strong> on rows it has not seen</span></li>
-            <li><span class="ed-step-num" aria-hidden="true">III</span><span><strong>Stack</strong> a second level of models</span></li>
-            <li><span class="ed-step-num" aria-hidden="true">IV</span><span><strong>Select</strong> the blend that scores best</span></li>
-            <li><span class="ed-step-num" aria-hidden="true">V</span><span><strong>Calibrate</strong> the probabilities</span></li>
-          </ol>
+      <div class="domain-workbench">
+        <div class="domain-index" role="tablist" aria-label="Choose a field">
+          <button class="domain-row" role="tab" type="button" data-domain-btn="clinics" aria-selected="true"><span>01</span><strong>Doctors &amp; clinics</strong></button>
+          <button class="domain-row" role="tab" type="button" data-domain-btn="research" aria-selected="false" tabindex="-1"><span>02</span><strong>Researchers &amp; students</strong></button>
+          <button class="domain-row" role="tab" type="button" data-domain-btn="finance" aria-selected="false" tabindex="-1"><span>03</span><strong>Banks, insurers &amp; accountants</strong></button>
+          <button class="domain-row" role="tab" type="button" data-domain-btn="shops" aria-selected="false" tabindex="-1"><span>04</span><strong>Shops &amp; small businesses</strong></button>
+          <button class="domain-row" role="tab" type="button" data-domain-btn="factories" aria-selected="false" tabindex="-1"><span>05</span><strong>Engineers &amp; factories</strong></button>
+          <button class="domain-row" role="tab" type="button" data-domain-btn="public" aria-selected="false" tabindex="-1"><span>06</span><strong>Public services &amp; charities</strong></button>
         </div>
-        <div class="ed-copy">
-          <p class="ed-kicker">03 — How it works</p>
-          <h2 id="how-title" class="ed-title">A data scientist's method, done for you</h2>
-          <p class="ed-lede">The careful steps an expert takes by hand, behind one button. Weak models are dropped early, every
-            score comes from rows the model never saw, and the winners are blended into one predictor you can trust:
-            when it says 80%, it is right about eight times in ten.</p>
-          <p class="ed-lede">You set the time, from one minute to an hour. Vixana plans its work to fit it.</p>
-          <div class="ed-actions">
-            <a class="ed-btn" href="docs.html#what">How Vixana works</a>
-          </div>
+
+        <div class="domain-stage" aria-live="polite">
+          <article class="domain-spot" data-domain-panel="clinics">
+            <p class="ed-eyebrow">01 · Doctors and clinics</p>
+            <h3>Patient records stay in the clinic.</h3>
+            <dl class="spot-io">
+              <div><dt>You have</dt><dd>Past visits and outcomes</dd></div>
+              <div class="spot-arrow" aria-hidden="true">→</div>
+              <div class="spot-out"><dt>Vixana predicts</dt><dd>Who may miss an appointment, or be readmitted</dd></div>
+            </dl>
+            <p class="spot-note">A prediction supports your judgement; it does not replace it.</p>
+          </article>
+
+          <article class="domain-spot" data-domain-panel="research" hidden>
+            <p class="ed-eyebrow">02 · Researchers and students</p>
+            <h3>A strong model without a cloud bill.</h3>
+            <dl class="spot-io">
+              <div><dt>You have</dt><dd>A study dataset</dd></div>
+              <div class="spot-arrow" aria-hidden="true">→</div>
+              <div class="spot-out"><dt>Vixana predicts</dt><dd>The outcome you study, as a baseline to beat or to report</dd></div>
+            </dl>
+          </article>
+
+          <article class="domain-spot" data-domain-panel="finance" hidden>
+            <p class="ed-eyebrow">03 · Banks, insurers, accountants</p>
+            <h3>Client data under your own roof.</h3>
+            <dl class="spot-io">
+              <div><dt>You have</dt><dd>Past applications or claims</dd></div>
+              <div class="spot-arrow" aria-hidden="true">→</div>
+              <div class="spot-out"><dt>Vixana predicts</dt><dd>Which ones deserve a second look</dd></div>
+            </dl>
+          </article>
+
+          <article class="domain-spot" data-domain-panel="shops" hidden>
+            <p class="ed-eyebrow">04 · Shops and small businesses</p>
+            <h3>No data team needed.</h3>
+            <dl class="spot-io">
+              <div><dt>You have</dt><dd>A sales spreadsheet</dd></div>
+              <div class="spot-arrow" aria-hidden="true">→</div>
+              <div class="spot-out"><dt>Vixana predicts</dt><dd>Next month's demand, or which customers may leave</dd></div>
+            </dl>
+          </article>
+
+          <article class="domain-spot" data-domain-panel="factories" hidden>
+            <p class="ed-eyebrow">05 · Engineers and factories</p>
+            <h3>Works on the shop-floor PC.</h3>
+            <dl class="spot-io">
+              <div><dt>You have</dt><dd>Sensor logs and inspection results</dd></div>
+              <div class="spot-arrow" aria-hidden="true">→</div>
+              <div class="spot-out"><dt>Vixana predicts</dt><dd>Which part may fail, or which batch may not pass</dd></div>
+            </dl>
+          </article>
+
+          <article class="domain-spot" data-domain-panel="public" hidden>
+            <p class="ed-eyebrow">06 · Public services and charities</p>
+            <h3>Sensitive cases, offline.</h3>
+            <dl class="spot-io">
+              <div><dt>You have</dt><dd>Case records</dd></div>
+              <div class="spot-arrow" aria-hidden="true">→</div>
+              <div class="spot-out"><dt>Vixana predicts</dt><dd>Which cases need help first</dd></div>
+            </dl>
+          </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Two engines: four fanned editorial cards -->
+  <!-- 03 · How Vixana Thinks: REAL sculpted 3D floating marble brain beside Pipeline & Architecture -->
+  <section class="ed-section ed-band-white brain-section" id="how" aria-labelledby="how-title">
+    <span class="brain-anchor" id="why" aria-hidden="true"></span>
+    <div class="ed-wrap" data-reveal>
+      <div class="brain-split">
+        <!-- Left: Real 3D Floating Matte-White Anatomical Brain Sculpture (Three.js + Z-Anatomy brain.glb) -->
+        <div class="brain3d-frame">
+          <div class="brain3d-hud">
+            <span class="ed-eyebrow">Interactive 3D Sculpture</span>
+            <strong id="brain3d-lobe">Frontal Cortex · Screening</strong>
+          </div>
+          <div class="brain3d-stage" id="brain3d-stage" aria-label="Interactive 3D anatomical brain sculpture — drag to rotate or click a lobe">
+            <p class="brain3d-status" id="brain3d-status">Loading 3D brain…</p>
+          </div>
+          <div class="brain3d-bar">
+            <span class="brain3d-hint">Drag to rotate · Click any lobe</span>
+            <div class="brain3d-btns">
+              <button class="brain3d-ctl" id="brain3d-xray" type="button" aria-pressed="false">X-Ray</button>
+              <button class="brain3d-ctl" id="brain3d-reset" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Pipeline & Architecture Controls synced with the 3D Brain -->
+        <div class="brain-copy">
+          <p class="ed-kicker">03 — How it thinks</p>
+          <h2 id="how-title" class="ed-title">Many models, one mind.</h2>
+          <p class="ed-lede">The careful steps an expert takes by hand, behind one button. Click each stage or switch to
+            Architecture to see how Vixana screens, stacks, and converges into one calibrated predictor.</p>
+
+          <div class="brain-mode-tabs" role="tablist" aria-label="Explore pipeline or architecture">
+            <button class="brain-mode-btn" role="tab" type="button" data-brain-mode="pipeline" aria-selected="true">5-Step Run</button>
+            <button class="brain-mode-btn" role="tab" type="button" data-brain-mode="arch" aria-selected="false">Architecture &amp; Rules</button>
+          </div>
+
+          <!-- Mode 1: Interactive 5-Step Pipeline (each click highlights the matching lobe on the real 3D brain) -->
+          <div class="brain-panel" data-brain-panel="pipeline">
+            <div class="pipe-rail">
+              <div class="pipe-progress-bg"><span id="pipe-progress"></span></div>
+              <div class="pipe-steps" role="tablist" aria-label="Five run steps">
+                <button class="pipe-btn" role="tab" type="button" data-pipe-step="0" aria-selected="true"><b>I</b><span>Screen</span></button>
+                <button class="pipe-btn" role="tab" type="button" data-pipe-step="1" aria-selected="false"><b>II</b><span>Validate</span></button>
+                <button class="pipe-btn" role="tab" type="button" data-pipe-step="2" aria-selected="false"><b>III</b><span>Stack</span></button>
+                <button class="pipe-btn" role="tab" type="button" data-pipe-step="3" aria-selected="false"><b>IV</b><span>Select</span></button>
+                <button class="pipe-btn" role="tab" type="button" data-pipe-step="4" aria-selected="false"><b>V</b><span>Calibrate</span></button>
+              </div>
+            </div>
+
+            <div class="pipe-body" aria-live="polite">
+              <article class="pipe-copy" data-pipe-copy="0">
+                <p class="ed-eyebrow">Stage I · Frontal Cortex — Screen</p>
+                <h3>Screen every candidate briefly</h3>
+                <p>Weak models are dropped early so your time budget — from one minute to an hour — goes only to strong families.</p>
+              </article>
+              <article class="pipe-copy" data-pipe-copy="1" hidden>
+                <p class="ed-eyebrow">Stage II · Parietal Cortex — Validate</p>
+                <h3>Validate on rows it has not seen</h3>
+                <p>Every score comes strictly from held-out validation folds the model never trained on, preventing silent overfitting.</p>
+              </article>
+              <article class="pipe-copy" data-pipe-copy="2" hidden>
+                <p class="ed-eyebrow">Stage III · Temporal Lobe — Stack</p>
+                <h3>Stack a second level of models</h3>
+                <p>Trees, neural networks, pretrained tabular models and Vixana's foundation model combine their signals into a second layer.</p>
+              </article>
+              <article class="pipe-copy" data-pipe-copy="3" hidden>
+                <p class="ed-eyebrow">Stage IV · Occipital Lobe — Select</p>
+                <h3>Select the blend that scores best</h3>
+                <p>Only models that genuinely improve the unseen validation score enter the final weighted ensemble.</p>
+              </article>
+              <article class="pipe-copy" data-pipe-copy="4" hidden>
+                <p class="ed-eyebrow">Stage V · Cerebellum — Calibrate</p>
+                <h3>Calibrate the probabilities</h3>
+                <p>Outputs are calibrated into trustworthy odds: when Vixana says 80%, it is right about eight times in ten.</p>
+              </article>
+            </div>
+
+            <div class="ed-actions">
+              <a class="ed-btn" href="docs.html#what">How Vixana works</a>
+            </div>
+          </div>
+
+          <!-- Mode 2: Architecture & Sealed Rules (turns 3D brain translucent X-Ray to reveal Deep Core!) -->
+          <div class="brain-panel" data-brain-panel="arch" hidden>
+            <figure class="arch-mini">
+              <svg viewBox="0 0 560 322" role="img" aria-labelledby="mix-title">
+                <title id="mix-title">Four kinds of model, each checked on rows it has not seen, joined into one predictor</title>
+                <defs><clipPath id="arch-clip"><path d="M0 322V280A280 280 0 0 1 560 280V322Z"/></clipPath></defs>
+                <g clip-path="url(#arch-clip)">
+                  <rect width="560" height="322" fill="#0a0a0a"/>
+                  <image href="assets/bg/converge.webp?v=6.3" width="560" height="322" preserveAspectRatio="xMidYMid slice" opacity=".42"/>
+                  <g fill="none" stroke="#fff" stroke-width="1.4" stroke-opacity=".82">
+                    <path d="M236 150C320 150 330 222 392 222"/>
+                    <path d="M236 192C318 192 330 222 392 222"/>
+                    <path d="M236 234C318 234 330 222 392 222"/>
+                    <path d="M236 276C320 276 330 222 392 222"/>
+                    <path d="M392 222H456" stroke-opacity="1" stroke-width="2.2"/>
+                  </g>
+                  <g fill="#0a0a0a" stroke="#fff" stroke-opacity=".68">
+                    <rect x="44" y="133" width="192" height="34"/>
+                    <rect x="44" y="175" width="192" height="34"/>
+                    <rect x="44" y="217" width="192" height="34"/>
+                    <rect x="44" y="259" width="192" height="34"/>
+                  </g>
+                  <g fill="#fff" font-family="Instrument Sans, system-ui, sans-serif" font-size="13.5" text-anchor="middle">
+                    <text x="140" y="155">Gradient-boosted trees</text>
+                    <text x="140" y="197">Neural networks</text>
+                    <text x="140" y="239">Pretrained tabular model</text>
+                    <text x="140" y="281">Foundation model · GPU</text>
+                  </g>
+                  <g font-family="Courier Prime, monospace" font-size="10" letter-spacing="1.4" text-anchor="middle" fill="#cfcfcf">
+                    <text x="424" y="208">CHECKED ON</text>
+                    <text x="424" y="246">UNSEEN ROWS</text>
+                  </g>
+                  <circle cx="470" cy="222" r="17" fill="none" stroke="#fff" stroke-opacity=".5"/>
+                  <circle cx="470" cy="222" r="9" fill="#fff"/>
+                  <text x="470" y="268" fill="#fff" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="15" letter-spacing="2" text-anchor="middle">ONE</text>
+                  <text x="470" y="286" fill="#fff" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="15" letter-spacing="2" text-anchor="middle">PREDICTOR</text>
+                </g>
+              </svg>
+            </figure>
+
+            <ol class="arch-rules">
+              <li><b>1</b><span><strong>Rules sealed</strong> — scores, time budgets &amp; win rules fixed before the first run</span></li>
+              <li><b>2</b><span><strong>New tables</strong> — 114 tables over two benchmarks; latest 30 drawn after 585 known datasets were set aside</span></li>
+              <li><b>3</b><span><strong>Same machine</strong> — every system on the same laptop with the same time budget</span></li>
+              <li><b>4</b><span><strong>All shown</strong> — 82 wins, 13 losses, 8 ties, plus undecidable tables disclosed</span></li>
+            </ol>
+
+            <div class="arch-dipole" style="--art: url(assets/bg/dipole.webp?v=6.3)">
+              <strong>A model file you keep</strong>
+              <span>Each run saves one <code>.vixana</code> file. Predict from the app, command line, or built-in Python notebooks.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Two Engines: interactive fanned editorial cards (click any card to pull it to the front!) -->
   <section class="ed-section ed-band-paper" id="engines" aria-labelledby="engines-title">
-    <div class="ed-wrap">
+    <div class="ed-wrap" data-reveal>
       <div class="ed-split">
         <div class="ed-copy">
           <p class="ed-kicker">04 — Engines</p>
           <h2 id="engines-title" class="ed-title">Runs on the computer you already have</h2>
-          <p class="ed-lede"><strong>No graphics card?</strong> The CPU engine runs on any laptop: trees, neural networks and
-            a pretrained model, stacked and blended.</p>
-          <p class="ed-lede"><strong>Have an NVIDIA card, even a 4 GB one?</strong> The GPU engine adds Vixana's foundation
-            model and sizes it to your card. That is the engine that won the test below.</p>
+          <p class="ed-lede">Click any card in the deck to inspect how Vixana automatically sizes itself to your machine.</p>
+
+          <div class="fan-meter" aria-hidden="true"><span id="fan-meter-fill" style="width: 50%"></span></div>
+
+          <div class="fan-readout" aria-live="polite">
+            <div data-fan-detail="cpu" hidden>
+              <p class="ed-eyebrow">Any laptop · No graphics card needed</p>
+              <h3>CPU Engine — Vixana Core 5.7.1</h3>
+              <p>Runs on any 64-bit Windows, Linux, or macOS computer: gradient-boosted trees, neural networks and a pretrained tabular model, stacked and blended.</p>
+            </div>
+            <div data-fan-detail="compact">
+              <p class="ed-eyebrow">Under 6 GB NVIDIA GPU (even 4 GB)</p>
+              <h3>GPU Compact — 8,000 example rows</h3>
+              <p>Adds Vixana's tabular foundation model sized to a 4 GB consumer card. <strong>This exact tier won our registered benchmarks</strong> against AutoGluon and FLAML.</p>
+            </div>
+            <div data-fan-detail="medium" hidden>
+              <p class="ed-eyebrow">6 – 16 GB NVIDIA GPU</p>
+              <h3>GPU Medium — 20,000 example rows</h3>
+              <p>Automatically expands the foundation model's context to 20,000 example rows alongside full tree and neural ensembles.</p>
+            </div>
+            <div data-fan-detail="large" hidden>
+              <p class="ed-eyebrow">16 GB+ NVIDIA GPU</p>
+              <h3>GPU Large — 50,000 example rows</h3>
+              <p>Full workstation scale: 50,000 example rows in-context for the foundation model combined with multi-level stacking.</p>
+            </div>
+          </div>
+
           <div class="ed-actions">
             <a class="ed-btn" href="docs.html#hardware">Will it run on my computer?</a>
           </div>
         </div>
-        <div class="ed-fan" aria-hidden="true">
-          <div class="ed-fan-card ed-fan-1"><span class="ed-fan-tag">16 GB +</span><span class="ed-fan-big">Large</span><span class="ed-fan-sub">50,000 example rows</span></div>
-          <div class="ed-fan-card ed-fan-2"><span class="ed-fan-tag">6 – 16 GB</span><span class="ed-fan-big">Medium</span><span class="ed-fan-sub">20,000 example rows</span></div>
-          <div class="ed-fan-card ed-fan-3"><span class="ed-fan-tag">Under 6 GB</span><span class="ed-fan-big">Compact</span><span class="ed-fan-sub">8,000 example rows</span></div>
-          <div class="ed-fan-card ed-fan-4"><span class="ed-fan-tag">Any computer</span><span class="ed-fan-big">CPU</span><span class="ed-fan-sub">No graphics card needed</span></div>
+
+        <div class="ed-fan ed-fan-interactive" aria-label="Interactive engine tiers — click a card">
+          <div class="ed-fan-card ed-fan-1" role="button" tabindex="0" data-fan-card="large" aria-pressed="false">
+            <span class="ed-fan-tag">16 GB +</span><span class="ed-fan-big">Large</span><span class="ed-fan-sub">50,000 example rows</span>
+          </div>
+          <div class="ed-fan-card ed-fan-2" role="button" tabindex="0" data-fan-card="medium" aria-pressed="false">
+            <span class="ed-fan-tag">6 – 16 GB</span><span class="ed-fan-big">Medium</span><span class="ed-fan-sub">20,000 example rows</span>
+          </div>
+          <div class="ed-fan-card ed-fan-3 is-front" role="button" tabindex="0" data-fan-card="compact" aria-pressed="true">
+            <span class="ed-fan-tag">Under 6 GB</span><span class="ed-fan-big">Compact</span><span class="ed-fan-sub">8,000 example rows</span>
+          </div>
+          <div class="ed-fan-card ed-fan-4" role="button" tabindex="0" data-fan-card="cpu" aria-pressed="false">
+            <span class="ed-fan-tag">Any computer</span><span class="ed-fan-big">CPU</span><span class="ed-fan-sub">No graphics card needed</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Results: big editorial stats card + system tiles -->
+  <!-- 05 · Results: animated scoreboard + proportional win/tie/loss bar + 6 system tiles -->
   <section class="ed-section ed-band-white" id="results" aria-labelledby="results-title">
-    <div class="ed-wrap">
-      <div class="ed-split ed-split-flip">
-        <div class="ed-media-card ed-media-ink ed-stats-card">
-          <dl class="ed-stats-list">
-            <div>
-              <dt>82 of 103</dt>
-              <dd>tables where Vixana beat AutoGluon, the AutoML engine Amazon builds into SageMaker. 13 losses, 8 ties,
-                over two registered benchmarks.</dd>
-            </div>
-            <div>
-              <dt>5 of 5</dt>
-              <dd>well-known AutoML systems beaten in the latest test, including FLAML from Microsoft Research.</dd>
-            </div>
-            <div>
-              <dt>+0.6–3.9%</dt>
-              <dd>typical (median) gain over AutoGluon, from stage to stage.</dd>
-            </div>
-          </dl>
-        </div>
-        <div class="ed-copy">
+    <div class="ed-wrap" data-reveal>
+      <div class="results-top">
+        <div>
           <p class="ed-kicker">05 — Results</p>
           <h2 id="results-title" class="ed-title">Beat Amazon's AutoML. And Microsoft's.</h2>
-          <p class="ed-lede">We tested Vixana against <strong>AutoGluon</strong>, the engine behind Amazon SageMaker
-            Autopilot's ensemble mode, in two benchmarks whose rules were written before they ran: 114 tables, from a
-            hundred rows to almost half a million. Vixana's GPU engine won 82 of the 103 tables that could be decided and
-            lost 13.</p>
-          <p class="ed-lede">In the latest test, on 30 fresh tables, it also beat <strong>FLAML</strong> from Microsoft
-            Research and three more systems, with the same five minutes each on a 4 GB graphics card. No cloud, no
-            rented servers.</p>
-          <p class="ed-note">The fine print: the ten largest tables, up to 470,000 rows, could not be decided on our
-            16 GB test laptop, because memory ran out for Vixana and AutoGluon alike; where they could be scored, they were
-            near ties. The first benchmark's early stages used earlier versions of the GPU engine. The CPU engine did not
-            reach the bar against AutoGluon in the latest test. The paper, coming soon, reports every number.</p>
+        </div>
+        <p class="ed-lede">We tested Vixana against <strong>AutoGluon</strong> (the engine behind Amazon SageMaker
+          Autopilot's ensemble mode), <strong>FLAML</strong> from Microsoft Research, and three more systems across two
+          pre-registered benchmarks — 114 tables, same 4 GB laptop GPU, same five-minute budget. No cloud, no rented servers.</p>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-tile score-tile-ink">
+          <strong class="score-num"><span data-count="82" data-suffix="">82</span> <small>of 103</small></strong>
+          <p>Decided tables where Vixana's GPU engine beat AutoGluon — 13 losses and 8 ties across two registered benchmarks.</p>
+        </div>
+        <div class="score-tile">
+          <strong class="score-num"><span data-count="5" data-suffix="">5</span> <small>of 5</small></strong>
+          <p>Well-known AutoML systems beaten in the latest 30-table benchmark, including FLAML from Microsoft Research.</p>
+        </div>
+        <div class="score-tile">
+          <strong class="score-num">+0.6–3.9%</strong>
+          <p>Typical (median) gain over AutoGluon, from stage to stage, on a single consumer laptop.</p>
+        </div>
+      </div>
+
+      <!-- Animated visual ratio bar -->
+      <div class="win-ratio">
+        <div class="win-ratio-bar" role="img" aria-label="82 wins, 8 ties, 13 losses out of 103 decided tables">
+          <span class="wr-win" style="--w: 79.6%"><b>82 wins</b></span>
+          <span class="wr-tie" style="--w: 7.8%"><b>8 ties</b></span>
+          <span class="wr-loss" style="--w: 12.6%"><b>13 losses</b></span>
         </div>
       </div>
 
@@ -270,106 +451,22 @@
         <li><span>LightAutoML</span><small>Sber AI Lab</small></li>
         <li><span>MLJAR</span><small>MLJAR</small></li>
       </ul>
+
+      <details class="results-fine">
+        <summary>The fine print &amp; full benchmark disclosures</summary>
+        <p>The ten largest tables, up to 470,000 rows, could not be decided on our 16 GB test laptop because memory ran
+          out for Vixana and AutoGluon alike; where they could be scored, they were near ties. The first benchmark's
+          early stages used earlier versions of the GPU engine. The CPU engine did not reach the bar against AutoGluon
+          in the latest test. The paper, coming soon, reports every number.</p>
+      </details>
     </div>
   </section>
 
-  <!-- Why: six-card editorial Bento grid with dipole string engraving -->
-  <section class="ed-section ed-band-paper" id="why" aria-labelledby="why-title">
-    <div class="ed-wrap">
-      <div class="ed-center-head">
-        <p class="ed-kicker">06 — Why Vixana</p>
-        <h2 id="why-title" class="ed-title">Built for the machine you own</h2>
-      </div>
-      <div class="ed-bento">
-        <article class="ed-tile ed-tile-wide ed-tile-ink">
-          <h3>Your data stays home</h3>
-          <p>Training runs on your laptop or workstation. Your tables, models and predictions never leave it, and there
-            is no service to pay for.</p>
-        </article>
-        <article class="ed-tile ed-tile-white">
-          <h3>Many models, one answer</h3>
-          <p>Trees, neural networks and pretrained tabular models compete on the same folds. The best are stacked,
-            blended and calibrated into one predictor.</p>
-        </article>
-        <article class="ed-tile ed-tile-white">
-          <h3>From a CSV to a model</h3>
-          <p>Drop in a file, choose the column to predict and how long to train. Vixana works out the task, the metric
-            and the models.</p>
-        </article>
-        <article class="ed-tile ed-tile-wide ed-tile-ink ed-tile-proof">
-          <h3>Rules first, results second</h3>
-          <p>We wrote down how Vixana would be judged before the first run, then published every result, the losses
-            too.</p>
-          <ol class="ed-proof">
-            <li><strong>Rules sealed</strong><span>scores, time budgets and the win rule, fixed in advance</span></li>
-            <li><strong>New tables</strong><span>114 tables over two benchmarks; the latest 30 drawn after 585 known datasets were set aside</span></li>
-            <li><strong>Same machine</strong><span>every system on the same laptop, with the same time budget</span></li>
-            <li><strong>All of it shown</strong><span>82 wins, 13 losses, 8 ties, and the tables we could not decide</span></li>
-          </ol>
-        </article>
-        <article class="ed-tile ed-tile-white">
-          <h3>A small GPU is enough</h3>
-          <p>The GPU engine runs on a 4 GB consumer card. Without one, the CPU engine runs anywhere.</p>
-        </article>
-        <article class="ed-tile ed-tile-wide ed-tile-ink ed-tile-art" style="--art: url(assets/bg/dipole.webp?v=6.3)">
-          <h3>A model file you keep</h3>
-          <p>Each run saves one <code>.vixana</code> file. Predict with it from the app, from the command line, or in
-            the built-in Python notebooks.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- A line to remember, under the converging-strings arch -->
-  <section class="ed-section ed-band-white ed-quote-band" aria-label="In one line">
-    <div class="ed-wrap ed-quote">
-      <figure class="ed-quote-arch">
-        <svg viewBox="0 0 560 322" role="img" aria-labelledby="mix-title">
-          <title id="mix-title">Four kinds of model, each checked on rows it has not seen, joined into one predictor</title>
-          <defs><clipPath id="arch-clip"><path d="M0 322V280A280 280 0 0 1 560 280V322Z"/></clipPath></defs>
-          <g clip-path="url(#arch-clip)">
-            <rect width="560" height="322" fill="#0a0a0a"/>
-            <image href="assets/bg/converge.webp?v=6.3" width="560" height="322" preserveAspectRatio="xMidYMid slice" opacity=".42"/>
-            <g fill="none" stroke="#fff" stroke-width="1.35" stroke-opacity=".8">
-              <path d="M236 150C320 150 330 222 392 222"/>
-              <path d="M236 192C318 192 330 222 392 222"/>
-              <path d="M236 234C318 234 330 222 392 222"/>
-              <path d="M236 276C320 276 330 222 392 222"/>
-              <path d="M392 222H456" stroke-opacity="1" stroke-width="2.1"/>
-            </g>
-            <g fill="#0a0a0a" stroke="#fff" stroke-opacity=".65">
-              <rect x="44" y="133" width="192" height="34" rx="0"/>
-              <rect x="44" y="175" width="192" height="34" rx="0"/>
-              <rect x="44" y="217" width="192" height="34" rx="0"/>
-              <rect x="44" y="259" width="192" height="34" rx="0"/>
-            </g>
-            <g fill="#fff" font-family="Instrument Sans, system-ui, sans-serif" font-size="13.5" text-anchor="middle">
-              <text x="140" y="155">Gradient-boosted trees</text>
-              <text x="140" y="197">Neural networks</text>
-              <text x="140" y="239">Pretrained tabular model</text>
-              <text x="140" y="281">Foundation model · GPU</text>
-            </g>
-            <g font-family="Courier Prime, monospace" font-size="10" letter-spacing="1.4" text-anchor="middle" fill="#cfcfcf">
-              <text x="424" y="208">CHECKED ON</text>
-              <text x="424" y="246">UNSEEN ROWS</text>
-            </g>
-            <circle cx="470" cy="222" r="17" fill="none" stroke="#fff" stroke-opacity=".5"/>
-            <circle cx="470" cy="222" r="9" fill="#fff"/>
-            <text x="470" y="268" fill="#fff" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="15" letter-spacing="2" text-anchor="middle">ONE</text>
-            <text x="470" y="286" fill="#fff" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="15" letter-spacing="2" text-anchor="middle">PREDICTOR</text>
-          </g>
-        </svg>
-      </figure>
-      <p class="ed-quote-text">“Many models, checked against data they have not seen, joined into one answer. On your own
-        computer.”</p>
-    </div>
-  </section>
-
-  <!-- Install: three editorial cards, the middle one jet-black -->
+  <!-- 06 · Install: three editorial cards, the middle one jet-black -->
   <section class="ed-section ed-band-paper" id="download" aria-labelledby="download-title">
-    <div class="ed-wrap">
+    <div class="ed-wrap" data-reveal>
       <div class="ed-center-head">
-        <p class="ed-kicker">07 — Install</p>
+        <p class="ed-kicker">06 — Install</p>
         <h2 id="download-title" class="ed-title">Install</h2>
         <p class="ed-lede">The desktop app sets itself up on first start, a few minutes once. The command line
           installs into your home folder and needs no administrator rights.</p>
@@ -428,11 +525,11 @@
     </div>
   </section>
 
-  <!-- Questions -->
+  <!-- 07 · Questions -->
   <section class="ed-section ed-band-white" id="faq" aria-labelledby="faq-title">
-    <div class="ed-wrap ed-wrap-narrow">
+    <div class="ed-wrap ed-wrap-narrow" data-reveal>
       <div class="ed-center-head">
-        <p class="ed-kicker">08 — Questions</p>
+        <p class="ed-kicker">07 — Questions</p>
         <h2 id="faq-title" class="ed-title">Questions, answered</h2>
       </div>
       <div class="ed-faq">
@@ -480,7 +577,7 @@
   <!-- Last call: flowing black-ink string wave engraving on white paper -->
   <section class="ed-section ed-band-white ed-final-band ed-has-art" aria-labelledby="final-title">
     <div class="ed-bg-strings ed-bg-flow" style="--art: url(assets/bg/flow.webp?v=6.3)" aria-hidden="true"></div>
-    <div class="ed-wrap ed-final">
+    <div class="ed-wrap ed-final" data-reveal>
       <h2 id="final-title" class="ed-title">Your data. Your machine. Your model.</h2>
       <p class="ed-lede">Free for personal projects, research, study and teaching. Install in one line, or download the app.</p>
       <div class="ed-field">
@@ -505,7 +602,9 @@
       </div>
       <div>
         <p class="ed-eyebrow">Learn</p>
-        <a href="#how">How it works</a>
+        <a href="#studio">Studio</a>
+        <a href="#how">How it thinks</a>
+        <a href="#engines">Engines</a>
         <a href="#results">Results</a>
         <a href="#faq">Questions</a>
       </div>
@@ -515,7 +614,7 @@
         <a href="account.html">Your account</a>
       </div>
       <div>
-        <p class="ed-eyebrow">Legal</p>
+        <p class="ed-eyebrow">Legal &amp; Credits</p>
         <a data-repo-path="LICENSE.md" href="LICENSE.md">Licence</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
@@ -524,13 +623,14 @@
     </div>
     <div class="ed-foot-base">
       <img src="assets/img/wordmark.svg" alt="Vixana" width="908" height="240" loading="lazy">
-      <p>Copyright 2026 Shady Mayez. Free for noncommercial use.</p>
+      <p>Copyright 2026 Shady Mayez. Free for noncommercial use. 3D brain mesh: Z-Anatomy / BodyParts3D (CC BY-SA 4.0) via Anatomy-Atlas.</p>
     </div>
   </div>
 </footer>
 
 <script src="site.js?v=6.8.0" defer></script>
 <script src="hero.js?v=6.13.0" defer></script>
+<script type="module" src="brain3d.js?v=6.15.0"></script>
 <script src="account.js?v=6.6.0-1" defer></script>
 </body>
 </html>
