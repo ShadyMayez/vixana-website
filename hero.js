@@ -200,11 +200,11 @@
       }
     }
 
-    // Subtle resonance at the V's vertex as pulses arrive
+    // Subtle resonance at the V's vertex on dark backgrounds (kept clean on pure white paper)
     glow *= Math.pow(0.25, dt);
-    if (glow > 0.01) {
+    if (!light && glow > 0.01) {
       var g = ctx.createRadialGradient(P.x, P.y, 0, P.x, P.y, 38);
-      g.addColorStop(0, "rgba(" + INK + "," + ((light ? 0.14 : 0.22) * glow).toFixed(3) + ")");
+      g.addColorStop(0, "rgba(" + INK + "," + (0.22 * glow).toFixed(3) + ")");
       g.addColorStop(1, "rgba(" + INK + ",0)");
       ctx.fillStyle = g;
       ctx.fillRect(P.x - 38, P.y - 38, 76, 76);
