@@ -5,446 +5,332 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vixana — local AutoML for your own models</title>
 <meta name="description" content="Vixana builds, tests and combines many machine-learning models from your spreadsheet, on your own computer. In two registered benchmarks it beat Amazon's AutoGluon on 82 of 103 tables, and in the latest it also beat Microsoft's FLAML.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Vixana — local AutoML">
 <meta property="og:description" content="Machine learning that builds itself, on your own computer. Beat Amazon's AutoML on 82 of 103 tables in registered tests.">
 <meta property="og:image" content="assets/img/icon-256.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icon-256.png">
-<link rel="preload" href="assets/fonts/archivo-expanded-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6.10.0">
+<link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=6.11.0">
 <!-- the hero's sequence plays only where motion is welcome; set before the first paint so nothing flashes -->
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 </head>
-<body>
+<body class="home-editorial">
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="bar">
-  <div class="bar-inner">
-    <a class="bar-brand" href="#top" aria-label="Vixana, back to top">
-      <img src="assets/img/statement.svg" alt="Vixana" width="754" height="100">
+<header class="ed-bar">
+  <div class="ed-bar-inner">
+    <a class="ed-brand" href="#top" aria-label="Vixana, back to top">
+      <img src="assets/img/wordmark.svg" alt="Vixana" width="908" height="240">
     </a>
-    <nav class="bar-nav" aria-label="Sections">
-      <a href="#who">Who it's for</a>
-      <a href="#how">How it works</a>
-      <a href="#engines">Engines</a>
+    <nav class="ed-nav" aria-label="Primary">
+      <a href="#studio">Studio</a>
+      <a href="#how">Method</a>
       <a href="#results">Results</a>
       <a href="docs.html">Docs</a>
-      <a href="#faq">Questions</a>
+      <a href="#download">Download</a>
+      <a class="ed-signin" href="login.html" data-account-link hidden>Sign in</a>
     </nav>
-    <a class="bar-signin" href="login.html" data-account-link hidden>Sign in</a>
-    <a class="btn btn-small btn-dark" href="#download">Download</a>
   </div>
 </header>
 
 <main id="main">
-  <!-- Hero: lines from every side gather into the V (many models, one answer), then the name completes -->
-  <section class="hero band band-black" id="top" aria-labelledby="hero-title">
+  <!-- Hero: black ink strings gather from every side into the tines of the V (many models, one answer), then VIXANA completes -->
+  <section class="hero ed-hero" id="top" data-theme="light" aria-labelledby="hero-title">
     <canvas class="hero-flow" aria-hidden="true"></canvas>
-    <div class="band-inner hero-center">
-      <div class="hero-inner">
-        <h1 id="hero-title" class="hero-name" aria-label="Vixana"><!-- statement: written by website/art/make_statement.py --><svg class="statement-word" viewBox="0 0 630.0 100" data-v="2.11 127.71 32.28 4.84" aria-hidden="true"><defs><linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="-180" y1="0" x2="-40" y2="60"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform id="sheen-run" attributeName="gradientTransform" type="translate" from="0 0" to="870 0" dur="1.8s" begin="4.4s; sheen-run.end + 7s" fill="freeze"/></linearGradient></defs><g id="word-shape"><path class="word-v" d="M2.11 0 65.96 100 129.82 0H120.51L88.26 48.23L115.81 0H109.74L83.74 38.46L105.07 0H97.54L65.96 49.46L34.38 0H26.85L48.18 38.46L22.19 0H16.12L43.66 48.23L11.42 0Z"/><path class="word-rest" d="M144.61 100H168.28V19.77H162.09L160.39 64.92L158.69 19.77H154.19L152.5 64.92L150.8 19.77H144.61Z M183.21 100H211.66L234.4 73.88H235.69L257.84 100H288.51L250.61 57.55L285.13 19.77H275.66L256.5 41.72L271.79 19.77H266.25L247.4 41.72L262.37 19.77H256.79L237.32 42.27H236.15L217.38 19.77H211.11L225.37 41.72L206.92 19.77H200.93L215.54 41.72L196.73 19.77H186.71L221.22 58.6Z M294.23 100H318.72L324.78 87.17H367.7L373.76 100H399.53L360.12 19.77H354.2L361.97 39.28L350.57 19.77H343.16L331.41 39.28L339.53 19.77H333.64ZM332.71 69.8 339.94 53.47Q340.76 51.84 341.75 49.27Q342.74 46.71 343.91 43.91Q345.07 41.11 345.89 39.01H346.71Q347.17 39.94 347.87 41.87Q348.57 43.79 349.5 46.06Q350.44 48.34 351.25 50.38Q352.07 52.42 352.54 53.47L359.77 69.8Z M413.53 100H435.92V65.25Q435.92 61.4 435.86 58.02Q435.8 54.64 435.8 53.12H436.73Q438.6 54.87 441.63 57.9Q444.66 60.93 447.46 63.38L488.05 100H508.92V19.77H503.06L501.49 64.92L499.85 19.77H495.6L494.07 64.92L492.39 19.77H486.53V55.57Q486.53 58.02 486.59 61.17Q486.65 64.31 486.65 66.41H485.6Q484.31 64.9 482.51 63.15Q480.7 61.4 479.01 59.77Q477.32 58.13 476.27 57.2L434.75 19.77H431.31L459.66 53.72L428.26 19.77H422.25L420.61 53.72L419.2 19.77H413.53Z M522.92 100H547.41L553.47 87.17H596.38L602.45 100H628.22L588.8 19.77H582.89L590.66 39.28L579.25 19.77H571.85L560.09 39.28L568.21 19.77H562.33ZM561.4 69.8 568.63 53.47Q569.45 51.84 570.44 49.27Q571.43 46.71 572.59 43.91Q573.76 41.11 574.58 39.01H575.39Q575.86 39.94 576.56 41.87Q577.26 43.79 578.19 46.06Q579.13 48.34 579.94 50.38Q580.76 52.42 581.22 53.47L588.45 69.8Z"/></g><use class="word-sheen" href="#word-shape" fill="url(#sheen)"/></svg><!-- /statement --></h1>
-        <p class="hero-tag">Machine learning that builds itself.<br>On your own computer.</p>
-        <p class="hero-lede">Drop in a spreadsheet and choose what to predict. Vixana builds, tests and combines many
-          models for you, and your data never leaves the room.</p>
-        <a class="hero-proof" href="#results"><strong>Beat Amazon's AutoML on 82 of 103 tables</strong>
-          <span>and Microsoft's in our latest test · two registered benchmarks</span></a>
-        <div class="field" id="hero-cmd">
-          <code data-cmd="unix">curl -fsSL https://vixana.online/install.sh | sh</code>
-          <button class="btn btn-dark" type="button" data-copy="unix">Copy</button>
-        </div>
-        <div class="hero-actions">
-          <a class="btn btn-icon" id="primary-download" href="#download"><span class="btn-glyph" aria-hidden="true">↓</span><span class="btn-label">Download</span></a>
-          <a class="btn btn-ghost" href="docs.html">Read the docs</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- The Studio, right under the hero -->
-  <section class="band band-white" id="studio" aria-labelledby="studio-title">
-    <div class="band-inner split">
-      <div class="split-text">
-        <h2 id="studio-title" class="title">Give it a table. Get a model.</h2>
-        <p class="lede">Open a file, choose the column you want to predict and how long Vixana may train. It works out
-          the task and the score, trains and compares many models, and hands you the best as one predictor.</p>
-        <ul class="ticks">
-          <li>Experiments, models, predictions and Python notebooks in one window</li>
-          <li>Every run saved as a <code>.vixana</code> file you keep</li>
-          <li>No account with a cloud service, no upload, no bill per run</li>
-        </ul>
-        <a class="btn btn-dark" href="#download">Download the app</a>
-      </div>
-      <figure class="split-media media-card media-art" style="--art: url(assets/bg/terrain.webp?v=6.3)">
-        <img src="assets/img/studio.webp" alt="The Vixana Studio showing a finished experiment: log loss 0.0459, a weighted ensemble of two models, trained in 48 seconds." width="1600" height="1000" loading="lazy">
-        <figcaption>The Studio, on your machine</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Who it is for -->
-  <section class="band band-black" id="who" aria-labelledby="who-title">
-    <div class="band-inner">
-      <h2 id="who-title" class="title title-center">For data that should stay home</h2>
-      <p class="lede lede-center">If your table holds patients, clients or anything you would rather not upload, Vixana
-        trains where the data already is. You bring the table; it brings the models.</p>
-      <div class="who">
-        <article class="who-card who-light">
-          <p class="who-role">Doctors and clinics</p>
-          <h3>Patient records stay in the clinic</h3>
-          <dl><div><dt>You have</dt><dd>past visits and outcomes</dd></div>
-            <div><dt>Vixana predicts</dt><dd>who may miss an appointment, or be readmitted</dd></div></dl>
-          <p class="who-note">A prediction supports your judgement; it does not replace it.</p>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Researchers and students</p>
-          <h3>A strong model without a cloud bill</h3>
-          <dl><div><dt>You have</dt><dd>a study dataset</dd></div>
-            <div><dt>Vixana predicts</dt><dd>the outcome you study, as a baseline to beat or to report</dd></div></dl>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Banks, insurers, accountants</p>
-          <h3>Client data under your own roof</h3>
-          <dl><div><dt>You have</dt><dd>past applications or claims</dd></div>
-            <div><dt>Vixana predicts</dt><dd>which ones deserve a second look</dd></div></dl>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Shops and small businesses</p>
-          <h3>No data team needed</h3>
-          <dl><div><dt>You have</dt><dd>a sales spreadsheet</dd></div>
-            <div><dt>Vixana predicts</dt><dd>next month's demand, or which customers may leave</dd></div></dl>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Engineers and factories</p>
-          <h3>Works on the shop-floor PC</h3>
-          <dl><div><dt>You have</dt><dd>sensor logs and inspection results</dd></div>
-            <div><dt>Vixana predicts</dt><dd>which part may fail, or which batch may not pass</dd></div></dl>
-        </article>
-        <article class="who-card">
-          <p class="who-role">Public services and charities</p>
-          <h3>Sensitive cases, offline</h3>
-          <dl><div><dt>You have</dt><dd>case records</dd></div>
-            <div><dt>Vixana predicts</dt><dd>which cases need help first</dd></div></dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- How a run works: the five steps as a stack of pills -->
-  <section class="band band-white" id="how" aria-labelledby="how-title">
-    <div class="band-inner split split-flip">
-      <div class="split-media media-card media-ink">
-        <div class="stack-head" aria-hidden="true"><img src="assets/img/favicon.svg" alt="" width="56" height="56"><span>A Vixana run</span></div>
-        <ol class="pill-stack" aria-label="The five steps">
-          <li><span class="pill-num" aria-hidden="true">I</span><span><strong>Screen</strong> every candidate briefly</span></li>
-          <li><span class="pill-num" aria-hidden="true">II</span><span><strong>Validate</strong> on rows it has not seen</span></li>
-          <li><span class="pill-num" aria-hidden="true">III</span><span><strong>Stack</strong> a second level of models</span></li>
-          <li><span class="pill-num" aria-hidden="true">IV</span><span><strong>Select</strong> the blend that scores best</span></li>
-          <li><span class="pill-num" aria-hidden="true">V</span><span><strong>Calibrate</strong> the probabilities</span></li>
-        </ol>
-      </div>
-      <div class="split-text">
-        <h2 id="how-title" class="title">A data scientist's method, done for you</h2>
-        <p class="lede">The careful steps an expert takes by hand, behind one button. Weak models are dropped early, every
-          score comes from rows the model never saw, and the winners are blended into one predictor you can trust:
-          when it says 80%, it is right about eight times in ten.</p>
-        <p class="lede">You set the time, from one minute to an hour. Vixana plans its work to fit it.</p>
-        <a class="btn btn-dark" href="docs.html#what">How Vixana works</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Two engines: fanned cards -->
-  <section class="band band-graphite" id="engines" aria-labelledby="engines-title">
-    <div class="band-inner split">
-      <div class="split-text">
-        <h2 id="engines-title" class="title">Runs on the computer you already have</h2>
-        <p class="lede"><strong>No graphics card?</strong> The CPU engine runs on any laptop: trees, neural networks and
-          a pretrained model, stacked and blended.</p>
-        <p class="lede"><strong>Have an NVIDIA card, even a 4 GB one?</strong> The GPU engine adds Vixana's foundation
-          model and sizes it to your card. That is the engine that won the test below.</p>
-        <a class="btn" href="docs.html#hardware">Will it run on my computer?</a>
-      </div>
-      <div class="split-media fan" aria-hidden="true">
-        <div class="fan-card fan-1"><span class="fan-tag">16 GB +</span><span class="fan-big">Large</span><span class="fan-sub">50,000 example rows</span></div>
-        <div class="fan-card fan-2"><span class="fan-tag">6 – 16 GB</span><span class="fan-big">Medium</span><span class="fan-sub">20,000 example rows</span></div>
-        <div class="fan-card fan-3"><span class="fan-tag">Under 6 GB</span><span class="fan-big">Compact</span><span class="fan-sub">8,000 example rows</span></div>
-        <div class="fan-card fan-4"><span class="fan-tag">Any computer</span><span class="fan-big">CPU</span><span class="fan-sub">No graphics card needed</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Results -->
-  <section class="band band-paper" id="results" aria-labelledby="results-title">
-    <div class="band-inner split split-flip">
-      <div class="split-media media-card media-ink stats">
-        <dl class="facts">
-          <div><dt>82 of 103</dt><dd>tables where Vixana beat AutoGluon, the AutoML engine Amazon builds into SageMaker.
-            13 losses, 8 ties, over two registered benchmarks.</dd></div>
-          <div><dt>5 of 5</dt><dd>well-known AutoML systems beaten in the latest test, including FLAML from Microsoft
-            Research.</dd></div>
-          <div><dt>+0.6–3.9%</dt><dd>typical (median) gain over AutoGluon, from stage to stage.</dd></div>
-        </dl>
-      </div>
-      <div class="split-text">
-        <h2 id="results-title" class="title">Beat Amazon's AutoML. And Microsoft's.</h2>
-        <p class="lede">We tested Vixana against <strong>AutoGluon</strong>, the engine behind Amazon SageMaker
-          Autopilot's ensemble mode, in two benchmarks whose rules were written before they ran: 114 tables, from a
-          hundred rows to almost half a million. Vixana's GPU engine won 82 of the 103 tables that could be decided and
-          lost 13.</p>
-        <p class="lede">In the latest test, on 30 fresh tables, it also beat <strong>FLAML</strong> from Microsoft
-          Research and three more systems, with the same five minutes each on a 4 GB graphics card. No cloud, no
-          rented servers.</p>
-        <p class="results-note">The fine print: the ten largest tables, up to 470,000 rows, could not be decided on our
-          16 GB test laptop, because memory ran out for Vixana and AutoGluon alike; where they could be scored, they were
-          near ties. The first benchmark's early stages used earlier versions of the GPU engine. The CPU engine did not
-          reach the bar against AutoGluon in the latest test. The paper, coming soon, reports every number.</p>
-      </div>
-    </div>
-    <div class="band-inner">
-      <p class="tiles-title">The systems it was tested against in the latest benchmark</p>
-      <ul class="tiles">
-        <li><span>AutoGluon</span><small>Amazon · best quality</small></li>
-        <li><span>AutoGluon</span><small>Amazon · extreme</small></li>
-        <li><span>FLAML</span><small>Microsoft Research</small></li>
-        <li><span>H2O AutoML</span><small>H2O.ai</small></li>
-        <li><span>LightAutoML</span><small>Sber AI Lab</small></li>
-        <li><span>MLJAR</span><small>MLJAR</small></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Why: a bento grid -->
-  <section class="band band-white" id="why" aria-labelledby="why-title">
-    <div class="band-inner">
-      <h2 id="why-title" class="title title-center">Built for the machine you own</h2>
-      <div class="bento">
-        <article class="tile-card tile-wide tile-ink">
-          <h3>Your data stays home</h3>
-          <p>Training runs on your laptop or workstation. Your tables, models and predictions never leave it, and there
-            is no service to pay for.</p>
-        </article>
-        <article class="tile-card tile-paper">
-          <h3>Many models, one answer</h3>
-          <p>Trees, neural networks and pretrained tabular models compete on the same folds. The best are stacked,
-            blended and calibrated into one predictor.</p>
-        </article>
-        <article class="tile-card tile-paper">
-          <h3>From a CSV to a model</h3>
-          <p>Drop in a file, choose the column to predict and how long to train. Vixana works out the task, the metric
-            and the models.</p>
-        </article>
-        <article class="tile-card tile-wide tile-graphite tile-proof">
-          <h3>Rules first, results second</h3>
-          <p>We wrote down how Vixana would be judged before the first run, then published every result, the losses
-            too.</p>
-          <ol class="proof">
-            <li><strong>Rules sealed</strong><span>scores, time budgets and the win rule, fixed in advance</span></li>
-            <li><strong>New tables</strong><span>114 tables over two benchmarks; the latest 30 drawn after 585 known datasets were set aside</span></li>
-            <li><strong>Same machine</strong><span>every system on the same laptop, with the same time budget</span></li>
-            <li><strong>All of it shown</strong><span>82 wins, 13 losses, 8 ties, and the tables we could not decide</span></li>
-          </ol>
-        </article>
-        <article class="tile-card tile-paper">
-          <h3>A small GPU is enough</h3>
-          <p>The GPU engine runs on a 4 GB consumer card. Without one, the CPU engine runs anywhere.</p>
-        </article>
-        <article class="tile-card tile-wide tile-ink tile-art" style="--art: url(assets/bg/dipole.webp?v=6.3)">
-          <h3>A model file you keep</h3>
-          <p>Each run saves one <code>.vixana</code> file. Predict with it from the app, from the command line, or in
-            the built-in Python notebooks.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- A line to remember, under an arch -->
-  <section class="band band-paper band-quote" aria-label="In one line">
-    <div class="band-inner quote">
-      <figure class="quote-arch">
-        <svg viewBox="0 0 560 322" role="img" aria-labelledby="mix-title">
-          <title id="mix-title">Four kinds of model, each checked on rows it has not seen, joined into one predictor</title>
-          <defs><clipPath id="arch-clip"><path d="M0 322V280A280 280 0 0 1 560 280V322Z"/></clipPath></defs>
-          <g clip-path="url(#arch-clip)">
-            <rect width="560" height="322" fill="#000"/>
-            <image href="assets/bg/converge.webp?v=6.3" width="560" height="322" preserveAspectRatio="xMidYMid slice" opacity=".28"/>
-            <g fill="none" stroke="#fff" stroke-width="1.4" stroke-opacity=".75">
-              <path d="M236 150C320 150 330 222 392 222"/>
-              <path d="M236 192C318 192 330 222 392 222"/>
-              <path d="M236 234C318 234 330 222 392 222"/>
-              <path d="M236 276C320 276 330 222 392 222"/>
-              <path d="M392 222H456" stroke-opacity="1" stroke-width="2.2"/>
-            </g>
-            <g fill="#000" stroke="#fff" stroke-opacity=".6">
-              <rect x="44" y="133" width="192" height="34" rx="17"/>
-              <rect x="44" y="175" width="192" height="34" rx="17"/>
-              <rect x="44" y="217" width="192" height="34" rx="17"/>
-              <rect x="44" y="259" width="192" height="34" rx="17"/>
-            </g>
-            <g fill="#fff" font-family="Instrument Sans, system-ui, sans-serif" font-size="13.5" text-anchor="middle">
-              <text x="140" y="155">Gradient-boosted trees</text>
-              <text x="140" y="197">Neural networks</text>
-              <text x="140" y="239">Pretrained tabular model</text>
-              <text x="140" y="281">Foundation model · GPU</text>
-            </g>
-            <g font-family="Courier Prime, monospace" font-size="10" letter-spacing="1.4" text-anchor="middle" fill="#cfcfcf">
-              <text x="424" y="208">CHECKED ON</text>
-              <text x="424" y="246">UNSEEN ROWS</text>
-            </g>
-            <circle cx="470" cy="222" r="17" fill="none" stroke="#fff" stroke-opacity=".45"/>
-            <circle cx="470" cy="222" r="9" fill="#fff"/>
-            <text x="470" y="270" fill="#fff" font-family="Archivo Expanded, Arial Black, sans-serif" font-weight="800" font-size="12" text-anchor="middle">ONE</text>
-            <text x="470" y="286" fill="#fff" font-family="Archivo Expanded, Arial Black, sans-serif" font-weight="800" font-size="12" text-anchor="middle">PREDICTOR</text>
+    <div class="ed-hero-inner">
+      <h1 id="hero-title" class="hero-name" aria-label="Vixana">
+        <svg class="statement-word" viewBox="58 56 792 130" data-v="60 128.64 60 181.92" data-tines="0,7.59 12.8,16.82 22,27.65" aria-hidden="true">
+          <defs>
+            <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="-180" y1="56" x2="-40" y2="126">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+              <stop offset=".5" stop-color="#fff" stop-opacity=".42"/>
+              <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              <animateTransform id="sheen-run" attributeName="gradientTransform" type="translate" from="0 0" to="1120 0" dur="1.9s" begin="2.4s; sheen-run.end + 8s" fill="freeze"/>
+            </linearGradient>
+          </defs>
+          <g id="word-shape">
+            <path class="word-v" d="M60 60 124.32 181.92 188.64 60H181.05L147.46 120.58L175.84 60H171.82L143.59 110.45L166.64 60H160.99L124.32 129.51L87.65 60H82L105.05 110.45L76.82 60H72.8L101.18 120.58L67.59 60Z"/>
+            <path class="word-rest" d="M240.29 164.45V75.94Q240.29 70.37 241.34 67.49Q242.4 64.61 245.57 63.46Q248.74 62.3 254.88 62.3Q255.46 62.3 255.46 61.15Q255.46 60 254.88 60Q250.27 60 244.22 60.29Q238.18 60.58 230.88 60.58Q224.16 60.58 218.02 60.29Q211.87 60 207.07 60Q206.5 60 206.5 61.15Q206.5 62.3 207.07 62.3Q213.22 62.3 216.48 63.36Q219.74 64.42 220.8 67.2Q221.86 69.98 221.86 75.55V164.45Q221.86 170.02 220.8 172.9Q219.74 175.78 216.48 176.74Q213.22 177.7 207.07 177.7Q206.5 177.7 206.5 178.85Q206.5 180 207.07 180Q211.87 180 218.02 179.81Q224.16 179.62 230.88 179.62Q238.18 179.62 244.13 179.81Q250.08 180 254.88 180Q255.46 180 255.46 178.85Q255.46 177.7 254.88 177.7Q248.54 177.7 245.47 176.74Q242.4 175.78 241.34 172.9Q240.29 170.02 240.29 164.45Z M353.38 180Q358.56 180 364.61 179.81Q370.66 179.62 378.72 179.62Q384.29 179.62 389.28 179.81Q394.27 180 398.3 180Q398.88 180 398.88 178.85Q398.88 177.7 398.3 177.7Q391.2 177.7 386.11 174.53Q381.02 171.36 376.22 164.06L343.66 114.05L364.32 85.92Q373.34 73.63 381.31 67.97Q389.28 62.3 395.23 62.3Q395.81 62.3 395.81 61.15Q395.81 60 395.23 60Q390.62 60 387.36 60.29Q384.1 60.58 378.72 60.58Q370.66 60.58 365.76 60.29Q360.86 60 355.49 60Q355.1 60 355.1 61.15Q355.1 62.3 355.49 62.3Q364.9 62.3 365.76 68.26Q366.62 74.21 359.14 84.96L341.26 110.35L314.98 69.98Q311.9 65.18 314.02 63.74Q316.13 62.3 320.93 62.3Q321.31 62.3 321.31 61.15Q321.31 60 320.93 60Q315.74 60 308.83 60.29Q301.92 60.58 293.86 60.58Q290.21 60.58 285.98 60.29Q281.76 60 278.11 60Q277.54 60 277.54 61.15Q277.54 62.3 278.11 62.3Q283.87 62.3 288.67 65.66Q293.47 69.02 298.85 77.28L329.59 124.67L307.3 154.85Q298.66 166.94 290.78 172.32Q282.91 177.7 276.96 177.7Q276.38 177.7 276.38 178.85Q276.38 180 276.96 180Q281.76 180 285.02 179.81Q288.29 179.62 293.47 179.62Q301.54 179.62 306.34 179.81Q311.14 180 316.7 180Q317.09 180 317.09 178.85Q317.09 177.7 316.7 177.7Q307.3 177.7 306.34 171.84Q305.38 165.98 312.67 155.62L331.97 128.34L359.14 170.21Q362.21 174.62 360.19 176.16Q358.18 177.7 353.38 177.7Q352.8 177.7 352.8 178.85Q352.8 180 353.38 180Z M547.87 177.7Q544.42 177.7 541.34 175.58Q538.27 173.47 534.82 168.19Q531.36 162.91 526.94 153.7L479.9 58.85Q479.71 58.27 478.37 58.27Q477.02 58.27 476.64 58.85L435.36 151.97Q430.94 162.14 427.3 167.81Q423.65 173.47 419.9 175.58Q416.16 177.7 410.98 177.7Q410.21 177.7 410.21 178.85Q410.21 180 410.98 180Q417.31 180 421.63 179.62Q425.95 179.23 433.25 179.23Q440.54 179.23 445.34 179.62Q450.14 180 455.9 180Q456.86 180 456.86 178.85Q456.86 177.7 455.9 177.7Q444.58 177.7 439.87 171.55Q435.17 165.41 440.16 153.7L449.37 132.96H495.89L510.43 162.53Q515.04 171.55 513.31 174.62Q511.58 177.7 502.94 177.7Q502.18 177.7 502.18 178.85Q502.18 180 502.94 180Q508.7 180 513.41 179.62Q518.11 179.23 524.45 179.23Q530.02 179.23 536.06 179.62Q542.11 180 547.87 180Q548.64 180 548.64 178.85Q548.64 177.7 547.87 177.7ZM493.53 128.16H451.5L471.44 83.24L493.53 128.16Z M583.39 156.77Q583.39 166.94 578.98 172.32Q574.56 177.7 566.11 177.7Q565.54 177.7 565.54 178.85Q565.54 180 566.11 180Q570.53 180 575.62 179.81Q580.7 179.62 586.27 179.62Q591.46 179.62 595.78 179.81Q600.1 180 604.13 180Q604.7 180 604.7 178.85Q604.7 177.7 604.13 177.7Q596.64 177.7 592.61 172.32Q588.58 166.94 588.58 156.77V78.43L678.62 183.26Q679.01 183.46 679.97 183.36Q680.93 183.26 680.93 182.69V83.42Q680.93 73.25 685.06 67.78Q689.18 62.3 696.86 62.3Q697.44 62.3 697.44 61.15Q697.44 60 696.86 60Q692.83 60 688.03 60.29Q683.23 60.58 678.24 60.58Q673.06 60.58 668.64 60.29Q664.22 60 660.19 60Q659.81 60 659.81 61.15Q659.81 62.3 660.19 62.3Q667.87 62.3 671.81 67.78Q675.74 73.25 675.74 83.42V151.32L606.62 69.98Q602.02 64.42 600.86 62.21Q599.71 60 597.22 60Q594.72 60 590.02 60.19Q585.31 60.38 579.55 60.38Q576.29 60.38 572.45 60.19Q568.61 60 564.96 60Q564.38 60 564.38 61.15Q564.38 62.3 564.96 62.3Q569.57 62.3 574.46 65.09Q578.31 67.27 583.39 72.59Z M847.97 177.7Q844.51 177.7 841.44 175.58Q838.37 173.47 834.91 168.19Q831.46 162.91 827.04 153.7L780 58.85Q779.81 58.27 778.46 58.27Q777.12 58.27 776.74 58.85L735.46 151.97Q731.04 162.14 727.39 167.81Q723.74 173.47 720 175.58Q716.26 177.7 711.07 177.7Q710.3 177.7 710.3 178.85Q710.3 180 711.07 180Q717.41 180 721.73 179.62Q726.05 179.23 733.34 179.23Q740.64 179.23 745.44 179.62Q750.24 180 756 180Q756.96 180 756.96 178.85Q756.96 177.7 756 177.7Q744.67 177.7 739.97 171.55Q735.26 165.41 740.26 153.7L749.46 132.96H795.99L810.53 162.53Q815.14 171.55 813.41 174.62Q811.68 177.7 803.04 177.7Q802.27 177.7 802.27 178.85Q802.27 180 803.04 180Q808.8 180 813.5 179.62Q818.21 179.23 824.54 179.23Q830.11 179.23 836.16 179.62Q842.21 180 847.97 180Q848.74 180 848.74 178.85Q848.74 177.7 847.97 177.7ZM793.63 128.16H751.59L771.54 83.24L793.63 128.16Z"/>
           </g>
+          <use class="word-sheen" href="#word-shape" fill="url(#sheen)"/>
         </svg>
-      </figure>
-      <p class="quote-text">“Many models, checked against data they have not seen, joined into one answer. On your own
-        computer.”</p>
+      </h1>
+      <p class="hero-stack">
+        <span>Local AutoML</span>
+        <span>Many models · One answer</span>
+        <span>On your own computer</span>
+      </p>
+      <div class="hero-actions">
+        <a class="ed-btn" id="primary-download" href="#download"><span class="btn-label">Download</span></a>
+      </div>
     </div>
   </section>
 
-  <!-- Download -->
-  <section class="band band-black" id="download" aria-labelledby="download-title">
-    <div class="band-inner">
-      <h2 id="download-title" class="title title-center">Install</h2>
-      <p class="lede lede-center">The desktop app sets itself up on first start, a few minutes once. The command line
-        installs into your home folder and needs no administrator rights.</p>
-      <div class="installs">
-        <article class="install" id="windows">
-          <p class="install-tag">Windows 10 and 11</p>
+  <!-- 01 · The Studio -->
+  <section class="ed-section" id="studio" aria-labelledby="studio-title">
+    <div class="ed-wrap">
+      <p class="ed-kicker">01 — Studio</p>
+      <div class="ed-split">
+        <div class="ed-copy">
+          <h2 id="studio-title" class="ed-title">Give it a table. Get a model.</h2>
+          <p class="ed-lede">Open a spreadsheet, choose the column you want to predict and set how long Vixana may train.
+            It infers the task and metric, compares many model families on unseen folds, and hands you the best as one
+            predictor — without your data ever leaving the room.</p>
+          <ul class="ed-list">
+            <li>Experiments, models, predictions and Python notebooks in one desktop window</li>
+            <li>Every run saved as a single <code>.vixana</code> file you keep</li>
+            <li>No cloud account, no upload, no bill per run</li>
+          </ul>
+          <div class="ed-actions">
+            <a class="ed-btn" href="#download">Download the app</a>
+            <a class="ed-link" href="docs.html">Read the docs</a>
+          </div>
+        </div>
+        <figure class="ed-frame">
+          <img src="assets/img/studio.webp" alt="The Vixana Studio showing a finished experiment: log loss 0.0459, a weighted ensemble of two models, trained in 48 seconds." width="1600" height="1000" loading="lazy">
+          <figcaption>The Studio, running locally on your machine</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · How it works & Engines -->
+  <section class="ed-section" id="how" aria-labelledby="how-title">
+    <div class="ed-wrap">
+      <p class="ed-kicker">02 — Method</p>
+      <div class="ed-head">
+        <h2 id="how-title" class="ed-title">A data scientist's discipline, behind one button.</h2>
+        <p class="ed-lede">Set a budget from one minute to an hour. Weak models are dropped early, every score comes from
+          rows the model never saw, and the winners are blended into calibrated probabilities you can rely on.</p>
+      </div>
+      <ol class="ed-steps" aria-label="The five steps of a Vixana run">
+        <li><span class="ed-roman" aria-hidden="true">I</span><strong>Screen</strong><span>Test every candidate family briefly and drop weak models early.</span></li>
+        <li><span class="ed-roman" aria-hidden="true">II</span><strong>Validate</strong><span>Score each survivor strictly on folds it never trained on.</span></li>
+        <li><span class="ed-roman" aria-hidden="true">III</span><strong>Stack</strong><span>Combine diverse model predictions into a second-level layer.</span></li>
+        <li><span class="ed-roman" aria-hidden="true">IV</span><strong>Select</strong><span>Choose the ensemble blend that holds the strongest unseen score.</span></li>
+        <li><span class="ed-roman" aria-hidden="true">V</span><strong>Calibrate</strong><span>Align probabilities so 80% means right roughly eight times in ten.</span></li>
+      </ol>
+
+      <div class="ed-engines" id="engines">
+        <article class="ed-engine">
+          <p class="ed-eyebrow">Any laptop or workstation</p>
+          <h3>CPU Engine</h3>
+          <p>Runs anywhere with no graphics card required. Gradient-boosted trees, neural networks and a pretrained
+            tabular model, stacked and blended automatically.</p>
+        </article>
+        <article class="ed-engine">
+          <p class="ed-eyebrow">NVIDIA 4 GB and above</p>
+          <h3>GPU Engine</h3>
+          <p>Adds Vixana's foundation model and adapts context size to your card — Compact under 6 GB, Medium for
+            6–16 GB, Large at 16 GB+. This is the engine behind the results below.</p>
+        </article>
+      </div>
+      <div class="ed-actions">
+        <a class="ed-link" href="docs.html#hardware">Check hardware &amp; engine requirements</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Results -->
+  <section class="ed-section" id="results" aria-labelledby="results-title">
+    <div class="ed-wrap">
+      <p class="ed-kicker">03 — Benchmarks</p>
+      <div class="ed-head">
+        <h2 id="results-title" class="ed-title">Beat Amazon's AutoML. And Microsoft's.</h2>
+        <p class="ed-lede">Tested against <strong>AutoGluon</strong> (the engine behind Amazon SageMaker Autopilot's
+          ensemble mode), <strong>FLAML</strong> from Microsoft Research, and three other systems across two
+          pre-registered benchmarks — 114 tables, same machine, same five-minute budget.</p>
+      </div>
+
+      <dl class="ed-metrics">
+        <div>
+          <dt>82 of 103</dt>
+          <dd>Decided tables where Vixana's GPU engine beat AutoGluon — 13 losses and 8 ties across two registered
+            benchmarks.</dd>
+        </div>
+        <div>
+          <dt>5 of 5</dt>
+          <dd>Established AutoML systems beaten in the latest 30-table benchmark, including FLAML from Microsoft
+            Research.</dd>
+        </div>
+        <div>
+          <dt>+0.6–3.9%</dt>
+          <dd>Median improvement over AutoGluon across stages, measured on a single 4 GB laptop GPU with no cloud
+            servers.</dd>
+        </div>
+      </dl>
+
+      <div class="ed-systems">
+        <p class="ed-eyebrow">Tested head-to-head against</p>
+        <ul class="ed-system-list">
+          <li><strong>AutoGluon</strong><span>Amazon · best quality</span></li>
+          <li><strong>AutoGluon</strong><span>Amazon · extreme</span></li>
+          <li><strong>FLAML</strong><span>Microsoft Research</span></li>
+          <li><strong>H2O AutoML</strong><span>H2O.ai</span></li>
+          <li><strong>LightAutoML</strong><span>Sber AI Lab</span></li>
+          <li><strong>MLJAR</strong><span>MLJAR</span></li>
+        </ul>
+      </div>
+
+      <p class="ed-note">The fine print: the ten largest tables (up to 470,000 rows) could not be decided on our 16 GB
+        test laptop because memory ran out for Vixana and AutoGluon alike; where scorable, they were near ties. Early
+        stages of the first benchmark used earlier versions of the GPU engine. The CPU engine did not reach the bar
+        against AutoGluon in the latest test. The forthcoming paper reports every number.</p>
+    </div>
+  </section>
+
+  <!-- 04 · Install -->
+  <section class="ed-section" id="download" aria-labelledby="download-title">
+    <div class="ed-wrap">
+      <p class="ed-kicker">04 — Install</p>
+      <div class="ed-head">
+        <h2 id="download-title" class="ed-title">Your data. Your machine. Your model.</h2>
+        <p class="ed-lede">Free for personal projects, research, study and teaching. The desktop app sets itself up on
+          first start; the command line installs into your home folder with no administrator rights.</p>
+      </div>
+
+      <div class="ed-installs">
+        <article class="ed-install" id="windows">
+          <p class="ed-eyebrow">Windows 10 and 11</p>
           <h3>Windows</h3>
-          <p class="install-meta">The installer sets up the engine on first start.</p>
-          <a class="btn btn-icon" data-release="windows" href="download.html?file=Vixana_6.2.0_x64-setup.exe&amp;tag=v6.2.0"><span class="btn-glyph" aria-hidden="true">↓</span><span class="btn-label">Download .exe</span></a>
-          <div class="alt"><a href="download.html?file=Vixana_6.2.0_x64_en-US.msi&amp;tag=v6.2.0">.msi package</a></div>
+          <p class="ed-install-meta">Desktop Studio installer. Sets up the engine automatically on first launch.</p>
+          <div class="ed-install-foot">
+            <a class="ed-btn ed-btn-full" data-release="windows" href="download.html?file=Vixana_6.2.0_x64-setup.exe&amp;tag=v6.2.0">Download .exe</a>
+            <div class="ed-alt"><a href="download.html?file=Vixana_6.2.0_x64_en-US.msi&amp;tag=v6.2.0">.msi package</a></div>
+          </div>
         </article>
-        <article class="install" id="linux">
-          <p class="install-tag">Any distribution</p>
+
+        <article class="ed-install" id="linux">
+          <p class="ed-eyebrow">Any distribution</p>
           <h3>Linux</h3>
-          <p class="install-meta">Runs as an AppImage, or install the .deb or .rpm package.</p>
-          <a class="btn btn-icon" data-release="linux" href="download.html?file=Vixana_6.2.0_amd64.AppImage&amp;tag=v6.2.0"><span class="btn-glyph" aria-hidden="true">↓</span><span class="btn-label">Download AppImage</span></a>
-          <div class="alt"><a href="download.html?file=Vixana_6.2.0_amd64.deb&amp;tag=v6.2.0">.deb</a><a href="download.html?file=Vixana-6.2.0-1.x86_64.rpm&amp;tag=v6.2.0">.rpm</a></div>
+          <p class="ed-install-meta">Runs directly as an AppImage, or install the native .deb or .rpm package.</p>
+          <div class="ed-install-foot">
+            <a class="ed-btn ed-btn-full" data-release="linux" href="download.html?file=Vixana_6.2.0_amd64.AppImage&amp;tag=v6.2.0">Download AppImage</a>
+            <div class="ed-alt">
+              <a href="download.html?file=Vixana_6.2.0_amd64.deb&amp;tag=v6.2.0">.deb</a>
+              <a href="download.html?file=Vixana-6.2.0-1.x86_64.rpm&amp;tag=v6.2.0">.rpm</a>
+            </div>
+          </div>
         </article>
-        <article class="install" id="terminal">
-          <p class="install-tag">Linux, macOS, Windows</p>
+
+        <article class="ed-install" id="terminal">
+          <p class="ed-eyebrow">Linux, macOS, Windows</p>
           <h3>Terminal</h3>
-          <p class="install-meta">One command, no administrator rights. Then run <code>vixana</code>.</p>
-          <div class="tabs" role="tablist" aria-label="Your system">
-            <button role="tab" id="tab-unix" aria-selected="true" aria-controls="cmd-unix">Linux / macOS</button>
-            <button role="tab" id="tab-win" aria-selected="false" aria-controls="cmd-win" tabindex="-1">Windows</button>
-          </div>
-          <div class="cmd" id="cmd-unix" role="tabpanel" aria-labelledby="tab-unix">
-            <code data-cmd="unix">curl -fsSL https://vixana.online/install.sh | sh</code>
-            <button class="copy" type="button" data-copy="unix">Copy</button>
-          </div>
-          <div class="cmd" id="cmd-win" role="tabpanel" aria-labelledby="tab-win" hidden>
-            <code data-cmd="win">irm https://vixana.online/install.ps1 | iex</code>
-            <button class="copy" type="button" data-copy="win">Copy</button>
+          <p class="ed-install-meta">One line, no administrator rights. Then run <code>vixana</code>.</p>
+          <div class="ed-install-foot">
+            <div class="tabs" role="tablist" aria-label="Your system">
+              <button role="tab" id="tab-unix" aria-selected="true" aria-controls="cmd-unix">Linux / macOS</button>
+              <button role="tab" id="tab-win" aria-selected="false" aria-controls="cmd-win" tabindex="-1">Windows</button>
+            </div>
+            <div class="cmd" id="cmd-unix" role="tabpanel" aria-labelledby="tab-unix">
+              <code data-cmd="unix">curl -fsSL https://vixana.online/install.sh | sh</code>
+              <button class="copy" type="button" data-copy="unix">Copy</button>
+            </div>
+            <div class="cmd" id="cmd-win" role="tabpanel" aria-labelledby="tab-win" hidden>
+              <code data-cmd="win">irm https://vixana.online/install.ps1 | iex</code>
+              <button class="copy" type="button" data-copy="win">Copy</button>
+            </div>
           </div>
         </article>
       </div>
-      <p class="fine">Current version: <strong>6.2.0</strong> (<a href="https://github.com/ShadyMayez/vixana-website/releases/tag/v6.2.0">what's new</a>). Each download is approved by the owner: sign in with Google, ask, and download once it is approved. Installers are not code-signed yet, so Windows SmartScreen may ask you to confirm. Read
+
+      <p class="ed-note ed-note-wide">Current version: <strong>6.2.0</strong> (<a href="https://github.com/ShadyMayez/vixana-website/releases/tag/v6.2.0">what's new</a>).
+        Each download is approved by the owner: sign in with Google, request access, and download once approved.
+        Installers are not code-signed yet, so Windows SmartScreen may ask you to confirm. Read
         <a data-repo-path="website/install.sh" href="install.sh">install.sh</a> or
-        <a data-repo-path="website/install.ps1" href="install.ps1">install.ps1</a> before you run them.</p>
+        <a data-repo-path="website/install.ps1" href="install.ps1">install.ps1</a> before running.</p>
     </div>
   </section>
 
-  <!-- Questions -->
-  <section class="band band-paper faq" id="faq" aria-labelledby="faq-title">
-    <div class="band-inner faq-inner">
-      <h2 id="faq-title" class="title title-center">Questions, answered</h2>
-      <details>
-        <summary>Does my data leave my computer?</summary>
-        <p>No. The desktop app and the command line train on your machine. The network is used only to install the
-          engine's packages the first time and to sign in with Google.</p>
-      </details>
-      <details>
-        <summary>Is it as good as cloud AutoML?</summary>
-        <p>In two registered benchmarks, Vixana's GPU engine beat AutoGluon, the engine Amazon uses in SageMaker
-          Autopilot, on 82 of 103 tables, with the same time budget on the same small computer. Cloud services can rent bigger
-          machines; the point of Vixana is that you don't have to, and that your data stays with you.</p>
-      </details>
-      <details>
-        <summary>Is Vixana free?</summary>
-        <p>Yes, for noncommercial use: personal projects, research, study and teaching, under the PolyForm Noncommercial
-          License 1.0.0. For commercial use, contact the author.</p>
-      </details>
-      <details>
-        <summary>Do I need a graphics card?</summary>
-        <p>No. The CPU engine runs anywhere. The GPU engine needs an NVIDIA card with 4 GB or more; the
-          <a href="docs.html#gpu">docs</a> show what it uses on each card.</p>
-      </details>
-      <details>
-        <summary>Is there a Mac app?</summary>
-        <p>Not yet. On a Mac, install the command line with the terminal command; it runs the CPU engine.</p>
-      </details>
-      <details>
-        <summary>What can it predict?</summary>
-        <p>A column in a table: a category (churn or not, which product, which diagnosis) or a number (price, demand,
-          time). It reads CSV, TSV, Excel, Parquet, Feather and JSON files, and was tested on tables from 100 to
-          100,000 rows.</p>
-      </details>
-      <details>
-        <summary>Why do I sign in with Google?</summary>
-        <p>So the owner knows who is asking to download, and so the app knows who you are. Vixana receives your name,
-          email address and picture, and nothing else from your Google account. See the
-          <a href="privacy.html">privacy policy</a>.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- Last call -->
-  <section class="band band-black band-final" aria-labelledby="final-title">
-    <div class="band-art" style="--art: url(assets/bg/flow.webp?v=6.3)" aria-hidden="true"></div>
-    <div class="band-inner final">
-      <h2 id="final-title" class="title title-center">Your data. Your machine. Your model.</h2>
-      <p class="lede lede-center">Free for personal projects, research, study and teaching. Install in one line, or
-        download the app.</p>
-      <div class="field field-center">
-        <code data-cmd="unix">curl -fsSL https://vixana.online/install.sh | sh</code>
-        <button class="btn btn-dark" type="button" data-copy="unix">Copy</button>
+  <!-- 05 · Questions -->
+  <section class="ed-section" id="faq" aria-labelledby="faq-title">
+    <div class="ed-wrap ed-wrap-narrow">
+      <p class="ed-kicker">05 — Questions</p>
+      <h2 id="faq-title" class="ed-title">Questions, answered.</h2>
+      <div class="ed-faq">
+        <details>
+          <summary>Does my data leave my computer?</summary>
+          <p>No. Both the desktop app and the command line train locally on your machine. The network is used only to
+            install the engine's packages the first time and to sign in with Google.</p>
+        </details>
+        <details>
+          <summary>Is it as good as cloud AutoML?</summary>
+          <p>In two registered benchmarks, Vixana's GPU engine beat AutoGluon, the engine Amazon uses in SageMaker
+            Autopilot, on 82 of 103 tables with the same time budget on the same small computer. Cloud services can rent
+            bigger machines; Vixana lets you stay local and keep your data private.</p>
+        </details>
+        <details>
+          <summary>Is Vixana free?</summary>
+          <p>Yes, for noncommercial use: personal projects, research, study and teaching, under the PolyForm
+            Noncommercial License 1.0.0. For commercial use, contact the author.</p>
+        </details>
+        <details>
+          <summary>Do I need a graphics card?</summary>
+          <p>No. The CPU engine runs anywhere. The GPU engine needs an NVIDIA card with 4 GB or more; the
+            <a href="docs.html#gpu">docs</a> detail what it uses on each card.</p>
+        </details>
+        <details>
+          <summary>Is there a Mac app?</summary>
+          <p>Not yet. On a Mac, install the command line with the terminal command; it runs the CPU engine.</p>
+        </details>
+        <details>
+          <summary>What can it predict?</summary>
+          <p>A column in a table: a category (churn or not, which product, which diagnosis) or a number (price, demand,
+            time). It reads CSV, TSV, Excel, Parquet, Feather and JSON files, and was tested on tables from 100 to
+            100,000 rows.</p>
+        </details>
+        <details>
+          <summary>Why do I sign in with Google?</summary>
+          <p>So the owner knows who is asking to download, and so the app knows who you are. Vixana receives your name,
+            email address and picture, and nothing else from your Google account. See the
+            <a href="privacy.html">privacy policy</a>.</p>
+        </details>
       </div>
-      <div class="hero-actions"><a class="btn btn-icon" href="#download"><span class="btn-glyph" aria-hidden="true">↓</span><span class="btn-label">Download the app</span></a></div>
     </div>
   </section>
 </main>
 
-<footer class="site-foot">
-  <div class="foot-card">
-    <div class="foot-cols">
+<footer class="ed-foot">
+  <div class="ed-wrap">
+    <div class="ed-foot-cols">
       <div>
-        <p class="foot-head">Vixana</p>
+        <p class="ed-eyebrow">Vixana</p>
         <a href="#download">Download</a>
-        <a href="#terminal">Install the command line</a>
+        <a href="#terminal">Command line</a>
         <a href="docs.html">Docs</a>
       </div>
       <div>
-        <p class="foot-head">Learn</p>
-        <a href="#how">How it works</a>
+        <p class="ed-eyebrow">Explore</p>
+        <a href="#studio">Studio</a>
+        <a href="#how">Method</a>
         <a href="#results">Results</a>
         <a href="#faq">Questions</a>
       </div>
       <div>
-        <p class="foot-head">Account</p>
+        <p class="ed-eyebrow">Account</p>
         <a href="login.html">Sign in</a>
         <a href="account.html">Your account</a>
       </div>
       <div>
-        <p class="foot-head">Legal</p>
+        <p class="ed-eyebrow">Legal</p>
         <a data-repo-path="LICENSE.md" href="LICENSE.md">Licence</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a data-repo href="https://github.com/ShadyMayez/vixana-website">GitHub</a>
       </div>
     </div>
-    <div class="foot-base">
-      <img src="assets/img/statement.svg" alt="Vixana" width="754" height="100" loading="lazy">
+    <div class="ed-foot-base">
+      <img src="assets/img/wordmark.svg" alt="Vixana" width="908" height="240" loading="lazy">
       <p>Copyright 2026 Shady Mayez. Free for noncommercial use.</p>
     </div>
   </div>
 </footer>
 
 <script src="site.js?v=6.8.0" defer></script>
-<script src="hero.js?v=6.3.0-1" defer></script>
+<script src="hero.js?v=6.11.0" defer></script>
 <script src="account.js?v=6.6.0-1" defer></script>
 </body>
 </html>
