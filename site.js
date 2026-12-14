@@ -42,26 +42,21 @@
     a.href = PUBLIC_FILES[path] ? PUBLIC_REPO + "/blob/main/" + PUBLIC_FILES[path] : REPO + "/blob/main/" + path;
   });
 
-  // The hero's download button names the visitor's system.
+  // Detect OS only to pre-select the matching terminal command tab.
   var ua = navigator.userAgent;
   var os = /Windows/i.test(ua) ? "windows" : /Mac OS X|Macintosh/i.test(ua) && !/Mobile/i.test(ua) ? "mac"
     : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? "linux" : "other";
-  var primary = document.getElementById("primary-download");
-  var label = primary && primary.querySelector(".btn-label");
-  if (primary && label) {
-    if (os === "windows") { label.textContent = "Download for Windows"; primary.href = DOWNLOADS.windows; }
-    else if (os === "linux") { label.textContent = "Download for Linux"; primary.href = "#linux"; }
-    else if (os === "mac") { label.textContent = "Install on macOS"; primary.href = "#terminal"; }
-  }
 
   // Terminal tabs (arrow keys move between them, as a tab list should).
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs [role="tab"]'));
   function select(tab) {
+    if (!tab) return;
     tabs.forEach(function (t) {
       var on = t === tab;
       t.setAttribute("aria-selected", on ? "true" : "false");
       t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
     });
   }
   tabs.forEach(function (t, i) {

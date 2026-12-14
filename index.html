@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="assets/img/icon-256.png">
 <link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6.17.0">
+<link rel="stylesheet" href="styles.css?v=6.18.0">
 <!-- the hero's sequence plays only where motion is welcome; set before the first paint so nothing flashes -->
 <script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
 </head>
@@ -25,14 +25,10 @@
     <a class="ed-brand" href="#top" aria-label="Vixana, back to top">
       <img src="assets/img/wordmark.svg" alt="Vixana" width="908" height="240">
     </a>
-    <nav class="ed-nav" aria-label="Sections">
-      <a href="#studio">Studio</a>
-      <a href="#who">Platform</a>
-      <a href="#results">Benchmarks</a>
-      <a href="#how">Method</a>
-      <a href="#engines">Hardware</a>
+    <nav class="ed-nav" aria-label="Primary">
+      <a href="engine.html">Engine</a>
+      <a href="platform.html">Platform</a>
       <a href="docs.html">Docs</a>
-      <a href="#faq">Questions</a>
       <a href="#download">Download</a>
       <a class="ed-signin" href="login.html" data-account-link hidden>Sign in</a>
     </nav>
@@ -65,8 +61,8 @@
       </h1>
       <div class="ed-hero-foot">
         <p class="hero-stack">
-          <span>Local-first AutoML</span>
-          <span>From spreadsheet to production</span>
+          <span>Local-first AutoML engine</span>
+          <span>Complete ML platform</span>
           <span>On your own machine</span>
         </p>
         <div class="hero-actions">
@@ -76,7 +72,7 @@
     </div>
   </section>
 
-  <!-- Band 1 · Studio (Visual Left · Text Right) -->
+  <!-- Band 1 · ENGINE (1/3) — Core AutoML Engine (Visual Left · Text Right) -->
   <section class="sp-band sp-paper" id="studio" aria-labelledby="studio-title">
     <div class="sp-wrap sp-split" data-reveal>
       <div class="sp-visual">
@@ -96,23 +92,26 @@
       </div>
 
       <div class="sp-text">
-        <h2 id="studio-title" class="sp-title">Give it a table.<br>Ship a real model.</h2>
-        <p class="sp-copy">Drop in a spreadsheet and set your time budget. Vixana prepares your data, stacks diverse
-          model families locally, and hands you a calibrated <code>.vixana</code> model plus a reproducible notebook —
-          never a black box.</p>
-        <a class="sp-cta" href="#download">Download for free</a>
+        <p class="ed-kicker">The AutoML Engine</p>
+        <h2 id="studio-title" class="sp-title">Many models in.<br>One winning ensemble out.</h2>
+        <p class="sp-copy">Drop in a table and set your time budget. Vixana trains boosted trees, neural nets, and a GPU
+          tabular foundation model across strict unseen folds — stacking only what earns weight into one calibrated
+          <code>.vixana</code> predictor.</p>
+        <a class="sp-cta" href="engine.html">Explore the Engine</a>
       </div>
     </div>
   </section>
 
-  <!-- Band 2 · The Whole Platform (After the Best Model — Text Left · Floating Ecosystem Collage Right) -->
+  <!-- Band 2 · PLATFORM (1/3) — After the Best Model (Text Left · Floating Ecosystem Collage Right) -->
   <section class="sp-band sp-white" id="who" aria-labelledby="who-title">
     <div class="sp-wrap sp-split" data-reveal>
       <div class="sp-text">
+        <p class="ed-kicker">The ML Platform</p>
         <h2 id="who-title" class="sp-title">Other AutoML stops at<br>a score. Vixana ships.</h2>
-        <p class="sp-copy">Open your model in a notebook, automate it on a schedule or webhook, code right beside it in
-          VS Code with AI agents, and run it 24/7 on your own server — zero cloud lock-in.</p>
-        <a class="sp-cta sp-cta-ink" href="#download">Get started for free</a>
+        <p class="sp-copy">Open your model in a reproducible notebook, wire it into scheduled workflows or a live
+          <code>POST /predict</code> webhook, code right beside it in VS Code with AI agents, and host it 24/7 on your
+          own server.</p>
+        <a class="sp-cta sp-cta-ink" href="platform.html">Explore the Platform</a>
       </div>
 
       <div class="sp-visual">
@@ -129,7 +128,7 @@
     </div>
   </section>
 
-  <!-- Band 3 · Benchmarks (Asymmetric 4-Tile Bento Left · Text Right) -->
+  <!-- Band 3 · ENGINE (2/3) — Benchmarks (Asymmetric 4-Tile Bento Left · Text Right) -->
   <section class="sp-band sp-paper" id="results" aria-labelledby="results-title">
     <div class="sp-wrap sp-split" data-reveal>
       <div class="sp-visual">
@@ -173,11 +172,12 @@
       </div>
 
       <div class="sp-text">
+        <p class="ed-kicker">Engine Benchmarks</p>
         <h2 id="results-title" class="sp-title">Cloud-grade accuracy.<br>Zero server bill.</h2>
         <p class="sp-copy">In two pre-registered benchmarks across 114 tables, Vixana beat Amazon's AutoGluon on 82 of
           103 decided tables (13 losses, 8 ties) and outperformed Microsoft's FLAML, H2O, LightAutoML, and MLJAR — on a
           4 GB laptop GPU.</p>
-        <a class="sp-cta sp-cta-ink" href="#download">Download Vixana</a>
+        <a class="sp-cta sp-cta-ink" href="engine.html#benchmarks">See full benchmarks</a>
         <details class="sp-fine">
           <summary>Benchmark fine print &amp; evidence</summary>
           <p>The ten largest tables (up to 470,000 rows) could not be decided on our 16 GB test laptop because memory ran
@@ -189,14 +189,60 @@
     </div>
   </section>
 
-  <!-- Band 4 · Trust & Evidence (Text Left · 5 Floating Staggered Steps Right) -->
-  <section class="sp-band sp-white" id="how" aria-labelledby="how-title">
+  <!-- Band 4 · PLATFORM (2/3) — Full Lifecycle Strip (clickable pillars into Engine & Platform) -->
+  <section class="sp-band sp-white lifecycle-band" id="why" aria-labelledby="lifecycle-title">
+    <div class="sp-wrap" data-reveal>
+      <div class="lifecycle-head">
+        <p class="ed-kicker">Engine + Platform · One Cohesive Workspace</p>
+        <h2 id="lifecycle-title" class="sp-title lifecycle-title">Your entire ML project — from raw CSV to always-on server.</h2>
+      </div>
+
+      <ol class="lifecycle-flow" aria-label="Vixana project lifecycle">
+        <li class="lc-node lc-light">
+          <a class="lc-link" href="engine.html">
+            <span class="lc-step">01</span>
+            <h3>Model</h3>
+            <p>Bring a table, get a calibrated ensemble, full evidence ledger, and reproducible notebook.</p>
+            <span class="lc-more">Engine →</span>
+          </a>
+        </li>
+        <li class="lc-node lc-stone">
+          <a class="lc-link" href="platform.html#automation">
+            <span class="lc-step">02</span>
+            <h3>Automation</h3>
+            <p>Plug your model into scheduled workflows, event triggers, and live <code>POST /predict</code> webhooks.</p>
+            <span class="lc-more">Automation →</span>
+          </a>
+        </li>
+        <li class="lc-node lc-charcoal">
+          <a class="lc-link" href="platform.html#repo">
+            <span class="lc-step">03</span>
+            <h3>Repo</h3>
+            <p>Open VS Code beside your model, connect GitHub, and build with Claude Code, Codex, or Antigravity.</p>
+            <span class="lc-more">Workspace →</span>
+          </a>
+        </li>
+        <li class="lc-node lc-ink">
+          <a class="lc-link" href="platform.html#server">
+            <span class="lc-step">04</span>
+            <h3>Server</h3>
+            <p>Install once on your own machine or server — workflows keep running after you close your laptop.</p>
+            <span class="lc-more">Server →</span>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Band 5 · ENGINE (3/3) — Trust & Evidence (Text Left · 5 Floating Staggered Steps Right) -->
+  <section class="sp-band sp-paper" id="how" aria-labelledby="how-title">
     <div class="sp-wrap sp-split" data-reveal>
       <div class="sp-text">
+        <p class="ed-kicker">Engine Method</p>
         <h2 id="how-title" class="sp-title">Built for trust.<br>Backed by evidence.</h2>
         <p class="sp-copy">Every candidate, fold score, skip, and ensemble weight is logged in a full evidence ledger.
           Only models that improve unseen validation rows earn weight — calibrated so 80% means right eight times in ten.</p>
-        <a class="sp-cta" href="docs.html#what">How Vixana works</a>
+        <a class="sp-cta" href="engine.html#architecture">See engine architecture</a>
       </div>
 
       <div class="sp-visual">
@@ -211,57 +257,26 @@
     </div>
   </section>
 
-  <!-- Band 5 · Hardware & Privacy (4 Fanned Cards Left · Text Right) -->
-  <section class="sp-band sp-paper" id="engines" aria-labelledby="engines-title">
+  <!-- Band 6 · PLATFORM (3/3) — Hardware & Self-Hosted Deployment (4 Fanned Cards Left · Text Right) -->
+  <section class="sp-band sp-white" id="engines" aria-labelledby="engines-title">
     <div class="sp-wrap sp-split" data-reveal>
       <div class="sp-visual">
         <div class="ed-fan sp-fan" aria-hidden="true">
-          <div class="ed-fan-card ed-fan-1"><span class="ed-fan-tag">16 GB +</span><span class="ed-fan-big">Large</span><span class="ed-fan-sub">50,000 example rows</span></div>
-          <div class="ed-fan-card ed-fan-2"><span class="ed-fan-tag">6 – 16 GB</span><span class="ed-fan-big">Medium</span><span class="ed-fan-sub">20,000 example rows</span></div>
-          <div class="ed-fan-card ed-fan-3"><span class="ed-fan-tag">Under 6 GB</span><span class="ed-fan-big">Compact</span><span class="ed-fan-sub">8,000 example rows</span></div>
-          <div class="ed-fan-card ed-fan-4"><span class="ed-fan-tag">Any computer</span><span class="ed-fan-big">CPU</span><span class="ed-fan-sub">No graphics card needed</span></div>
+          <div class="ed-fan-card ed-fan-1"><span class="ed-fan-tag">Always-on</span><span class="ed-fan-big">Server</span><span class="ed-fan-sub">24/7 workflows &amp; APIs</span></div>
+          <div class="ed-fan-card ed-fan-2"><span class="ed-fan-tag">16 GB +</span><span class="ed-fan-big">Large</span><span class="ed-fan-sub">50,000 example rows</span></div>
+          <div class="ed-fan-card ed-fan-3"><span class="ed-fan-tag">4 – 16 GB</span><span class="ed-fan-big">GPU</span><span class="ed-fan-sub">Foundation model enabled</span></div>
+          <div class="ed-fan-card ed-fan-4"><span class="ed-fan-tag">Any laptop</span><span class="ed-fan-big">CPU</span><span class="ed-fan-sub">No graphics card needed</span></div>
         </div>
       </div>
 
       <div class="sp-text">
-        <h2 id="engines-title" class="sp-title">Private by design.<br>Fits your hardware.</h2>
+        <p class="ed-kicker">Private Deployment</p>
+        <h2 id="engines-title" class="sp-title">Private by design.<br>Laptop to server.</h2>
         <p class="sp-copy">Whether you work in a clinic, bank, research lab, or factory, sensitive tables never leave
-          your machine. Runs on any laptop CPU — or unlocks Vixana's foundation model on any 4 GB+ NVIDIA card.</p>
-        <a class="sp-cta sp-cta-ink" href="docs.html#hardware">Check requirements</a>
+          your hardware. Train on any laptop CPU or 4 GB+ NVIDIA GPU — then deploy to your own server for 24/7
+          production.</p>
+        <a class="sp-cta sp-cta-ink" href="platform.html#server">See server deployment</a>
       </div>
-    </div>
-  </section>
-
-  <!-- Band 6 · Full Lifecycle Strip (replaces the old black arch + old quote) -->
-  <section class="sp-band sp-white lifecycle-band" id="why" aria-labelledby="lifecycle-title">
-    <div class="sp-wrap" data-reveal>
-      <div class="lifecycle-head">
-        <p class="ed-kicker">One cohesive workspace</p>
-        <h2 id="lifecycle-title" class="sp-title lifecycle-title">Your entire ML project — from raw CSV to always-on server.</h2>
-      </div>
-
-      <ol class="lifecycle-flow" aria-label="Vixana project lifecycle">
-        <li class="lc-node lc-light">
-          <span class="lc-step">01</span>
-          <h3>Model</h3>
-          <p>Bring a table, get a calibrated ensemble, full evidence ledger, and reproducible notebook.</p>
-        </li>
-        <li class="lc-node lc-stone">
-          <span class="lc-step">02</span>
-          <h3>Automation</h3>
-          <p>Plug your model into scheduled workflows, event triggers, and live <code>POST /predict</code> webhooks.</p>
-        </li>
-        <li class="lc-node lc-charcoal">
-          <span class="lc-step">03</span>
-          <h3>Repo</h3>
-          <p>Open VS Code beside your model, connect GitHub, and build with Claude Code, Codex, or Antigravity.</p>
-        </li>
-        <li class="lc-node lc-ink">
-          <span class="lc-step">04</span>
-          <h3>Server</h3>
-          <p>Install once on your own machine or server — workflows keep running after you close your laptop.</p>
-        </li>
-      </ol>
     </div>
   </section>
 
@@ -397,12 +412,12 @@
         <a href="docs.html">Docs</a>
       </div>
       <div>
-        <p class="ed-eyebrow">Platform</p>
-        <a href="#studio">Studio</a>
-        <a href="#who">Workflows &amp; API</a>
-        <a href="#results">Benchmarks</a>
-        <a href="#how">Method</a>
-        <a href="#why">Lifecycle</a>
+        <p class="ed-eyebrow">Product</p>
+        <a href="engine.html">The Engine</a>
+        <a href="platform.html">The Platform</a>
+        <a href="engine.html#benchmarks">Benchmarks</a>
+        <a href="platform.html#automation">Workflows &amp; API</a>
+        <a href="platform.html#server">Self-Hosted Server</a>
       </div>
       <div>
         <p class="ed-eyebrow">Account</p>
@@ -424,7 +439,7 @@
   </div>
 </footer>
 
-<script src="site.js?v=6.8.0" defer></script>
+<script src="site.js?v=6.18.0" defer></script>
 <script src="hero.js?v=6.13.0" defer></script>
 <script src="account.js?v=6.6.0-1" defer></script>
 <script>

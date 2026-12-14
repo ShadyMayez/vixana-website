@@ -2019,6 +2019,9 @@ body.editorial .request-pending {
   justify-items: start;
   gap: 22px;
 }
+.sp-text .ed-kicker {
+  margin: 0;
+}
 .sp-title {
   margin: 0;
   font: 500 clamp(2.4rem, 1.5rem + 2.8vw, 4.25rem)/1.03 var(--serif);
@@ -2660,4 +2663,416 @@ body.home-editorial a.dl-inv:hover,
   .sb-wide, .sb-sq { grid-column: auto; min-height: 156px; }
   .float-steps li:nth-child(even) { transform: none; }
   .float-steps small { display: none; }
+}
+
+/* =====================================================================================================================
+   6.18: 50/50 Engine & Platform split — dedicated showcase pages (engine.html, platform.html) + clickable lifecycle
+   ===================================================================================================================== */
+
+/* Clickable lifecycle nodes on Home */
+body.home-editorial .lc-node a.lc-link {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+body.home-editorial .lc-charcoal a.lc-link,
+body.home-editorial .lc-ink a.lc-link {
+  color: #ffffff;
+}
+.lc-more {
+  margin-top: auto;
+  padding-top: 8px;
+  font: 700 0.7rem/1 var(--courier);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+}
+.lc-node:hover .lc-more {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Dedicated showcase subpages (Engine & Platform) */
+.sub-page .ed-bar {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ed-rule);
+}
+.sub-hero {
+  position: relative;
+  background: #ffffff;
+  padding: clamp(72px, 9vw, 132px) var(--gutter) clamp(64px, 8vw, 112px);
+  overflow: hidden;
+  isolation: isolate;
+}
+.sub-hero-inner {
+  width: 100%;
+  max-width: 1520px;
+  margin: 0 auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 22px;
+}
+.sub-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid #d4d3cd;
+  background: #f4f3ef;
+  gap: 4px;
+}
+body.home-editorial .sub-switch a {
+  padding: 9px 22px;
+  border-radius: 999px;
+  text-decoration: none;
+  font: 700 0.72rem/1 var(--courier);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+body.home-editorial .sub-switch a:hover {
+  color: var(--ed-ink);
+}
+body.home-editorial .sub-switch a[aria-current="page"] {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+.sub-title {
+  margin: 0;
+  max-width: 24ch;
+  font: 500 clamp(2.8rem, 1.8rem + 3.6vw, 5.1rem)/1.03 var(--serif);
+  letter-spacing: -0.024em;
+  color: var(--ed-ink);
+  text-wrap: balance;
+}
+.sub-lede {
+  margin: 0;
+  max-width: 54ch;
+  font: 400 clamp(1.06rem, 0.98rem + 0.3vw, 1.24rem)/1.65 var(--sans);
+  color: var(--ed-body);
+  text-wrap: pretty;
+}
+.sub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+.sub-actions .sp-cta { margin-top: 0; }
+
+/* Engine page · Two-Level Stacking Architecture Visual */
+.arch-stack {
+  width: min(560px, 100%);
+  display: grid;
+  gap: 14px;
+}
+.arch-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.arch-card {
+  border-radius: 26px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.arch-light { background: #ffffff; color: #0a0a0a; border: 1px solid #dfded8; }
+.arch-stone { background: #e8e7e1; color: #0a0a0a; }
+.arch-ink { background: #0a0a0a; color: #ffffff; box-shadow: 0 24px 54px rgba(0, 0, 0, 0.16); }
+.arch-kicker {
+  font: 700 0.68rem/1.2 var(--courier);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.68;
+}
+.arch-card h3 {
+  margin: 0;
+  font: 500 1.65rem/1.08 var(--serif);
+}
+.arch-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  opacity: 0.84;
+}
+.arch-bridge {
+  justify-self: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #0a0a0a;
+  color: #0a0a0a;
+  font: 700 0.68rem/1 var(--courier);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.arch-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.arch-pills span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font: 600 0.72rem/1 var(--sans);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.arch-light .arch-pills span,
+.arch-stone .arch-pills span {
+  background: rgba(10, 10, 10, 0.08);
+  color: #0a0a0a;
+}
+
+/* Engine page · Comparison Table Card */
+.cmp-card {
+  width: 100%;
+  border-radius: 32px;
+  background: #ffffff;
+  border: 1px solid #e2e1dc;
+  overflow-x: auto;
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.06);
+}
+.cmp-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.cmp-table th,
+.cmp-table td {
+  padding: 20px 24px;
+  border-bottom: 1px solid #ecebe6;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  vertical-align: top;
+}
+.cmp-table tr:last-child th,
+.cmp-table tr:last-child td { border-bottom: 0; }
+.cmp-table thead th {
+  font: 600 1.25rem/1.1 var(--serif);
+  color: var(--ed-ink);
+  background: #faf9f6;
+}
+.cmp-table tbody th {
+  font: 700 0.72rem/1.4 var(--courier);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ed-muted);
+  width: 180px;
+}
+.cmp-table td { color: var(--ed-body); }
+.cmp-table .cmp-vix {
+  background: #0a0a0a;
+  color: #ffffff;
+  font-weight: 500;
+}
+.cmp-table thead th.cmp-vix {
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+/* Platform page · Automation Pipeline + Live Webhook Card */
+.wf-stack {
+  width: min(560px, 100%);
+  display: grid;
+  gap: 14px;
+}
+.wf-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.wf-chain li {
+  border-radius: 22px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dfded8;
+  display: grid;
+  gap: 6px;
+}
+.wf-chain li.wf-dark {
+  background: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}
+.wf-chain span {
+  font: 700 0.66rem/1 var(--courier);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.62;
+}
+.wf-chain strong {
+  font: 500 1.35rem/1.08 var(--serif);
+}
+.wf-chain small {
+  font-size: 0.86rem;
+  opacity: 0.78;
+}
+.api-card {
+  border-radius: 26px;
+  padding: 24px 26px;
+  background: #141414;
+  color: #e8e8e4;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.16);
+}
+.api-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font: 700 0.74rem/1 var(--courier);
+  letter-spacing: 0.08em;
+}
+.api-method {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a0a0a;
+}
+.api-card pre {
+  margin: 0;
+  overflow-x: auto;
+  font: 400 0.82rem/1.6 var(--courier);
+  color: #e8e8e4;
+}
+body.home-editorial .api-card code {
+  color: #e8e8e4;
+}
+
+/* Platform page · Project Repo & AI Agents Card */
+.repo-card {
+  width: min(540px, 100%);
+  border-radius: 30px;
+  padding: clamp(26px, 3vw, 36px);
+  background: #0a0a0a;
+  color: #ffffff;
+  display: grid;
+  gap: 20px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.18);
+}
+.repo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.repo-head strong {
+  font: 500 1.45rem/1.1 var(--serif);
+}
+.repo-head span {
+  font: 400 0.7rem/1 var(--courier);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a4a4a0;
+}
+.repo-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.repo-files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.07);
+}
+body.home-editorial .repo-files code {
+  color: #ffffff;
+  font-size: 0.86rem;
+}
+.repo-files small {
+  font-size: 0.82rem;
+  color: #b8b8b2;
+}
+.repo-agents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.repo-agents span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font: 600 0.74rem/1 var(--sans);
+  color: #ffffff;
+}
+
+/* Cross-navigation banner at the end of Engine & Platform pages */
+.cross-card {
+  border-radius: 34px;
+  padding: clamp(36px, 5vw, 68px);
+  background: #0a0a0a;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.cross-copy {
+  display: grid;
+  gap: 14px;
+  max-width: 56ch;
+}
+.cross-copy .ed-kicker { color: #a4a4a0; margin: 0; }
+.cross-copy h2 {
+  margin: 0;
+  font: 500 clamp(2.1rem, 1.4rem + 2.2vw, 3.3rem)/1.05 var(--serif);
+  color: #ffffff;
+}
+.cross-copy p {
+  margin: 0;
+  color: #cfcfcf;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+body.home-editorial .cross-card code {
+  color: #ffffff;
+}
+.cross-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cross-actions .sp-cta { margin-top: 0; }
+body.home-editorial a.cross-ghost {
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+}
+body.home-editorial a.cross-ghost:hover {
+  background: #ffffff;
+  color: #0a0a0a;
+  border-color: #ffffff;
+}
+
+@media (max-width: 720px) {
+  .arch-row,
+  .wf-chain { grid-template-columns: 1fr; }
+  .cross-card { border-radius: 26px; }
 }
