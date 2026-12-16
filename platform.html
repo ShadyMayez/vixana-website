@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Platform — Vixana Workspace</title>
+<meta name="description" content="Everything that happens after your model finishes training: Desktop Studio, reproducible notebooks, automated workflows, POST /predict webhooks, VS Code with AI coding agents, and an always-on self-hosted server.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-256.png">
+<link rel="preload" href="assets/fonts/cormorant-garamond-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=6.18.0">
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");</script>
+</head>
+<body class="home-editorial editorial sub-page">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="ed-bar">
+  <div class="ed-bar-inner">
+    <a class="ed-brand" href="./" aria-label="Vixana home">
+      <img src="assets/img/wordmark.svg" alt="Vixana" width="908" height="240">
+    </a>
+    <nav class="ed-nav" aria-label="Primary">
+      <a href="engine.html">Engine</a>
+      <a href="platform.html" aria-current="page">Platform</a>
+      <a href="docs.html">Docs</a>
+      <a href="./#download">Download</a>
+      <a class="ed-signin" href="login.html" data-account-link hidden>Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="sub-hero" aria-labelledby="platform-hero-title">
+    <div class="sub-hero-inner">
+      <div class="sub-switch" role="navigation" aria-label="Product halves">
+        <a href="engine.html">Engine</a>
+        <a href="platform.html" aria-current="page">Platform</a>
+      </div>
+      <p class="ed-kicker">The ML Platform · One Cohesive Workspace</p>
+      <h1 id="platform-hero-title" class="sub-title">Other AutoML stops at a score.<br>Vixana ships.</h1>
+      <p class="sub-lede">A trained model sitting in a folder doesn't help anyone. Vixana wraps the engine in a complete
+        local workspace — notebooks, scheduled workflows, live webhook APIs, VS Code with AI coding agents, and
+        always-on server hosting.</p>
+      <div class="sub-actions">
+        <a class="sp-cta sp-cta-ink" href="./#download">Download Vixana</a>
+        <a class="sp-cta" href="engine.html">Explore the Engine</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 1 · Desktop Studio & Reproducible Notebooks -->
+  <section class="sp-band sp-paper" id="studio" aria-labelledby="plat-studio-title">
+    <div class="sp-wrap sp-split" data-reveal>
+      <div class="sp-visual">
+        <div class="float-studio">
+          <img class="fs-window" src="assets/img/studio.webp" alt="Vixana Desktop Studio displaying experiment leaderboard, metrics, and one-click Open notebook button." width="1600" height="1000" loading="lazy">
+          <div class="fs-card">
+            <span class="fs-kicker">Never a black box</span>
+            <strong>Open notebook</strong>
+            <small>Inspect, tweak &amp; rerun locally</small>
+          </div>
+          <div class="fs-badges" aria-hidden="true">
+            <span>STUDIO</span>
+            <span>IPYNB</span>
+            <span>AGENT</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-text">
+        <h2 id="plat-studio-title" class="sp-title">Desktop Studio.<br>Reproducible notebooks.</h2>
+        <p class="sp-copy">Watch experiments, leaderboards, calibration metrics, and predictions in one native desktop
+          app. Click once to open the generated <code>notebook.ipynb</code> — inspect every decision, edit the code
+          yourself, or ask the notebook agent to suggest improvements and rerun.</p>
+        <a class="sp-cta" href="./#download">Install Desktop Studio</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2 · Automation Workflows & Live Webhook API -->
+  <section class="sp-band sp-white" id="automation" aria-labelledby="auto-title">
+    <div class="sp-wrap sp-split" data-reveal>
+      <div class="sp-text">
+        <h2 id="auto-title" class="sp-title">Automate runs.<br>Serve live predictions.</h2>
+        <p class="sp-copy">Plug your trained model into a workflow that triggers on a schedule or new data event — or
+          describe the pipeline in plain words and let the automation agent assemble it. Need real-time scoring? Expose
+          your model as a live <code>POST /predict</code> webhook your backend can call directly.</p>
+        <a class="sp-cta sp-cta-ink" href="#server">Run workflows 24/7</a>
+      </div>
+
+      <div class="sp-visual">
+        <div class="wf-stack">
+          <ol class="wf-chain" aria-label="Automated prediction workflow">
+            <li><span>01 · Trigger</span><strong>Schedule or event</strong><small>Cron, webhook, or new file</small></li>
+            <li><span>02 · Input</span><strong>Fetch new rows</strong><small>CSV, database, or JSON payload</small></li>
+            <li class="wf-dark"><span>03 · Score</span><strong>Vixana model</strong><small>Calibrated local inference</small></li>
+            <li><span>04 · Output</span><strong>Send anywhere</strong><small>API callback, sheet, or alert</small></li>
+          </ol>
+
+          <div class="api-card" aria-label="Example webhook request and response">
+            <div class="api-bar">
+              <span class="api-method">POST /predict</span>
+              <span>LOCAL ENDPOINT · ZERO CLOUD BILL</span>
+            </div>
+            <pre><code>{ "rows": [{ "tenure": 14, "plan": "pro", "tickets": 2 }] }
+→ { "prediction": "retain", "probability": 0.91 }</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3 · Repo, VS Code & AI Coding Agents -->
+  <section class="sp-band sp-paper" id="repo" aria-labelledby="repo-title">
+    <div class="sp-wrap sp-split" data-reveal>
+      <div class="sp-visual">
+        <div class="repo-card" aria-label="Vixana project workspace layout">
+          <div class="repo-head">
+            <strong>your-project</strong>
+            <span>GitHub Repo Ready</span>
+          </div>
+          <ul class="repo-files">
+            <li><code>notebook.ipynb</code><small>Reproducible model run</small></li>
+            <li><code>workflow.json</code><small>Schedules &amp; triggers</small></li>
+            <li><code>api.py</code><small>Live POST /predict service</small></li>
+            <li><code>models/best.vixana</code><small>Portable calibrated bundle</small></li>
+            <li><code>README.md</code><small>Evidence &amp; run notes</small></li>
+          </ul>
+          <div class="repo-agents" aria-label="Supported tools and coding agents">
+            <span>&lt;/&gt; VS Code</span>
+            <span>GitHub</span>
+            <span>Claude Code</span>
+            <span>Codex</span>
+            <span>Antigravity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sp-text">
+        <h2 id="repo-title" class="sp-title">Code beside your model.<br>Build with AI agents.</h2>
+        <p class="sp-copy">Every Vixana project lives in a clean, version-controlled folder — never locked inside a
+          proprietary cloud console. Open VS Code right next to your trained model, push to GitHub, and build apps or
+          custom features directly with Claude Code, Codex, or Antigravity.</p>
+        <a class="sp-cta" href="docs.html#use">Ways to run Vixana</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4 · Always-On Self-Hosted Server -->
+  <section class="sp-band sp-white" id="server" aria-labelledby="server-title">
+    <div class="sp-wrap sp-split" data-reveal>
+      <div class="sp-text">
+        <h2 id="server-title" class="sp-title">Close your laptop.<br>Keep shipping 24/7.</h2>
+        <p class="sp-copy">Ready for production? Install the exact same Vixana workspace on your own office box, lab
+          workstation, or private Linux server with one command. Scheduled workflows, webhook endpoints, and model
+          scoring keep running around the clock — on hardware you own.</p>
+        <a class="sp-cta sp-cta-ink" href="./#terminal">Get the one-line server install</a>
+      </div>
+
+      <div class="sp-visual">
+        <div class="float-collage" aria-label="Self-hosted platform capabilities">
+          <article class="fc-tile fc-1"><b>24/7 Server</b><span>Always-on local</span></article>
+          <article class="fc-tile fc-2"><b>One Line</b><span>No root needed</span></article>
+          <article class="fc-tile fc-3"><b>Zero Lock-in</b><span>Your own hardware</span></article>
+          <article class="fc-tile fc-4"><b>Private Data</b><span>Never leaves LAN</span></article>
+          <article class="fc-tile fc-5"><b>Live Webhooks</b><span>POST /predict</span></article>
+          <article class="fc-tile fc-6"><b>Full Audit</b><span>Evidence ledger</span></article>
+          <div class="fc-pill" aria-hidden="true"><span>●</span> Your data · Your server</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-link to Engine -->
+  <section class="sp-band sp-paper" aria-labelledby="next-engine-title">
+    <div class="sp-wrap" data-reveal>
+      <div class="cross-card">
+        <div class="cross-copy">
+          <p class="ed-kicker">The other 50%</p>
+          <h2 id="next-engine-title">Meet the AutoML engine underneath.</h2>
+          <p>See how Vixana stacks boosted trees, neural networks, and a GPU tabular foundation model on unseen folds
+            to beat Amazon's AutoGluon on 82 of 103 tables.</p>
+        </div>
+        <div class="cross-actions">
+          <a class="sp-cta dl-inv" href="engine.html">Explore the Engine →</a>
+          <a class="sp-cta cross-ghost" href="./#download">Download</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ed-foot">
+  <div class="ed-wrap">
+    <div class="ed-foot-cols">
+      <div>
+        <p class="ed-eyebrow">Vixana</p>
+        <a href="./">Home</a>
+        <a href="./#download">Download</a>
+        <a href="docs.html">Docs</a>
+      </div>
+      <div>
+        <p class="ed-eyebrow">Product</p>
+        <a href="engine.html">The Engine</a>
+        <a href="platform.html">The Platform</a>
+        <a href="engine.html#benchmarks">Benchmarks</a>
+        <a href="platform.html#server">Self-Hosted Server</a>
+      </div>
+      <div>
+        <p class="ed-eyebrow">Account</p>
+        <a href="login.html">Sign in</a>
+        <a href="account.html">Your account</a>
+      </div>
+      <div>
+        <p class="ed-eyebrow">Legal</p>
+        <a data-repo-path="LICENSE.md" href="LICENSE.md">Licence</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a data-repo href="https://github.com/ShadyMayez/vixana-website">GitHub</a>
+      </div>
+    </div>
+    <div class="ed-foot-base">
+      <img src="assets/img/wordmark.svg" alt="Vixana" width="908" height="240" loading="lazy">
+      <p>Copyright 2026 Shady Mayez. Free for noncommercial use.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js?v=6.18.0" defer></script>
+<script src="account.js?v=6.6.0-1" defer></script>
+<script>
+(function () {
+  var els = document.querySelectorAll("[data-reveal]");
+  if (document.documentElement.classList.contains("motion") && window.IntersectionObserver) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { obs.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+})();
+</script>
+</body>
+</html>
