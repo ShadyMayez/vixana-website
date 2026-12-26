@@ -1,9 +1,10 @@
-// The home page's scroll story, in WebGL2. One set of ink strands takes five shapes as the visitor scrolls:
-//   strings into the V  ->  many strands joining into one stem  ->  a woven hourglass  ->  a tube that loops past the
+// The home page's scroll story, in WebGL2. It starts below the hero (hero.js draws the strings into the V there).
+// One set of ink strands takes four shapes as the visitor scrolls:
+//   many strands joining into one stem  ->  a woven hourglass  ->  a tube that loops past the
 //   camera  ->  an iris, which opens from white to black as the Studio rises out of it.
 // Ink cannot glow on white, so strands add up as density in an off-screen buffer; the final pass turns density into
 // black on white, or white on black inside the iris.
-// Without WebGL2, or when the visitor asks for less motion, the page keeps its plain layout and hero.js draws the hero.
+// Without WebGL2, or when the visitor asks for less motion, the page keeps its plain stacked layout.
 (function () {
   "use strict";
 
@@ -11,15 +12,9 @@
   if (!story) return;
   var stage = story.querySelector(".story-stage");
   var canvas = story.querySelector(".story-ink");
-  var hero = story.querySelector(".hero");
-  var word = story.querySelector(".statement-word");
   var bar = document.querySelector(".ed-bar");
 
-  function plain() {
-    var s = document.createElement("script");
-    s.src = story.getAttribute("data-fallback");
-    document.body.appendChild(s);
-  }
+  function plain() {}   // the stacked layout in story.css needs no script
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return plain();
   var gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
   if (!gl) return plain();
@@ -218,7 +213,7 @@
     targets = null;
     return true;
   }
-  if (!setup()) {   // the canvas now belongs to WebGL, but hero.js draws on its own one
+  if (!setup()) {
     canvas.remove();
     return plain();
   }
@@ -250,8 +245,7 @@
   }
   var K = {
     morph: track([.3, 1.9, 3.3, 4.9, 6.1, 7.05, 7.45, 8.15], [0, 1, 1, 2, 2, 3, 3, 4]),
-    heroOut: track([.25, 1.05], [0, 1]),
-    engIn: track([1.7, 2.1], [0, 1]), engOut: track([3.2, 3.8], [0, 1]),
+    engIn: track([1.75, 1.9], [0, 1]), engOut: track([3.2, 3.8], [0, 1]),
     platIn: track([4.6, 5], [0, 1]), platOut: track([6.05, 6.6], [0, 1]),
     fanX: track([1, 3.6], [.8, .66]), fanSpread: track([1, 3.4], [1.3, 1.5]),
     twist: track([3.6, 5.1, 6.1], [.7, 2.7, 2.88]), ring: track([4.9, 6.1, 6.8], [1, 1.06, .15]),
@@ -314,23 +308,19 @@
     if (targets) targets.forEach(function (t) { gl.deleteTexture(t.t); gl.deleteFramebuffer(t.f); });
     var w = canvas.width, h = canvas.height;
     targets = [target(w, h), target(w >> 2, h >> 2), target(w >> 2, h >> 2), target(w >> 3, h >> 3), target(w >> 3, h >> 3)];
-    // the V in world units, measured with the hero at rest
-    var keep = hero.style.transform; hero.style.transform = "none";
-    var r = word.getBoundingClientRect(), s = stage.getBoundingClientRect(); hero.style.transform = keep;
-    var vb = word.viewBox.baseVal, v = word.getAttribute("data-v").split(" ").map(Number), k = r.width / vb.width, u = 2 / H;
-    V = [((r.left - s.left + (v[0] + v[1] / 2 - vb.x) * k) - W / 2) * u, 1 - (r.top - s.top + (v[2] - vb.y) * k) * u, v[1] / 2 * k * u, (v[3] - v[2]) * k * u];
-    word.getAttribute("data-tines").trim().split(/\s+/).forEach(function (pair, i) {
-      pair.split(",").forEach(function (x, j) { tines[i * 2 + j] = x * k * u; });
-    });
+    var u = 2 / H;   // the story starts at the brush, so the V shape (0) is never drawn and V stays zero
     studioTop = 1 - (studio.offsetTop + shot.offsetTop) * u;
   }
 
   /* ---------- frame ---------- */
-  var pos = null, last = 0, born = null, visible = true, raf = 0, slow = 0, frames = 0;
-  function goal() {
+  var pos = null, last = 0, born = null, visible = false, raf = 0, slow = 0, frames = 0;
+  // the timeline runs 0..10, but the story now opens on the brush, which the old timeline reached at START
+  var START = 1.9;
+  function progress() {
     var r = story.getBoundingClientRect(), len = r.height - H;
-    return Math.max(0, Math.min(10, -r.top / len * 10));
+    return Math.max(0, Math.min(1, -r.top / len));
   }
+  function goal() { return START + (10 - START) * progress(); }
   function blur(src, a, b) {
     gl.useProgram(P.blur.p);
     [[src, a, 1, 0], [a, b, 0, 1], [b, a, 1, 0], [a, b, 0, 1]].forEach(function (s) {
@@ -344,7 +334,7 @@
     raf = 0;
     if (!visible || !P) return;
     raf = requestAnimationFrame(frame);
-    if (born === null) { born = now; pos = goal(); if (pos > .3) born = now - 9000; }
+    if (born === null) { born = now; pos = goal(); if (progress() > .03) born = now - 9000; }
     var dt = Math.min(now - (last || now), 100); last = now;
     var to = goal(); pos = to + (pos - to) * Math.exp(-dt / 150);
     if (Math.abs(pos - to) < .0005) pos = to;
@@ -358,10 +348,7 @@
     }
 
     var s = pos, narrow = A < 1, x, time = now / 1000;
-    var out = K.heroOut(s), lift = out * .55;
-    hero.style.transform = "translateY(" + (-lift * H).toFixed(1) + "px)";
-    hero.style.opacity = (1 - Math.min(1, out * 1.35)).toFixed(3);
-    hero.style.visibility = out > .8 ? "hidden" : "visible";
+    var lift = 0;
     beat(beats.engine, K.engIn(s), K.engOut(s), H, now);
     beat(beats.platform, K.platIn(s), K.platOut(s), H, now);
     var up = K.studio(s);
@@ -371,10 +358,10 @@
 
     var open = K.open(s), eye = (studioTop + .02) * K.irisY(s) + .05 * (1 - K.irisY(s));
     if (bar) {
-      var end = story.getBoundingClientRect().bottom;
-      bar.classList.toggle("in-story", end > 60);
-      bar.classList.toggle("on-dark", open >= 1 && end > 60);
-      bar.classList.toggle("on-edge", open > 0 && open < 1 && end > 60);
+      var sr = story.getBoundingClientRect(), inside = sr.top < 60 && sr.bottom > 60;
+      bar.classList.toggle("in-story", inside);
+      bar.classList.toggle("on-dark", open >= 1 && inside);
+      bar.classList.toggle("on-edge", open > 0 && open < 1 && inside);
     }
 
     var mo = K.morph(s), from = Math.min(3, Math.floor(mo)), mix = mo - from;
@@ -438,7 +425,8 @@
   var PLACES = { "#studio": 2.6, "#who": 5.5 };
   function jump(hash, smooth) {
     var len = story.offsetHeight - H, top = story.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({ top: top + len * PLACES[hash] / 10, behavior: smooth ? "smooth" : "instant" });
+    var at = Math.max(0, (PLACES[hash] - START) / (10 - START));
+    window.scrollTo({ top: top + len * at, behavior: smooth ? "smooth" : "instant" });
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href^='#']");

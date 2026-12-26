@@ -13,12 +13,9 @@
 .story-studio img { width: 100%; max-width: 1280px; margin: 0 auto; border: 1px solid #3a3a3a; border-radius: 14px; }
 .story-studio figcaption { margin-top: 18px; text-align: center; font: 500 clamp(1.1rem, 1rem + 0.4vw, 1.4rem)/1.4 var(--serif); color: #fff; }
 
-.story.is-live { height: 620vh; height: 620svh; }
+.story.is-live { height: 510vh; height: 510svh; }
 .is-live .story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #fff; }
 .is-live .story-ink { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
-.is-live .hero-flow { display: none !important; }
-.is-live .hero.ed-hero { position: absolute; inset: 0; min-height: 0; background: none; overflow: visible; will-change: transform, opacity; }
-.is-live .hero.ed-hero::after { display: none; }
 .is-live .story-beat { position: absolute; visibility: hidden; will-change: transform, opacity; }
 .is-live .story-beat h2 { white-space: nowrap; }
 .is-live .story-engine { left: 0; top: 0; bottom: 0; align-content: center; width: 50%; }
@@ -58,4 +55,59 @@ body.home-editorial .ed-bar:is(.on-dark, .on-edge) .ed-nav a { color: #fff; }
   .ed-bar .ed-brand img { height: 23px; }
   .ed-bar .ed-nav a { font-size: 0.84rem; letter-spacing: 0.01em; white-space: nowrap; }
   .ed-bar .ed-nav a[href="docs.html"] { display: none; }  /* still in the footer */
+}
+
+/* ---------- the bands below the story (bands.js): ink strands into each heading, settling headings, rising cards ---------- */
+.band-live { isolation: isolate; }
+.band-live > :is(.sp-wrap, .ed-wrap) { position: relative; z-index: 1; }
+.band-ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.band-ink .bi-line {
+  fill: none; stroke: #0a0a0a; stroke-width: var(--w); stroke-linecap: round; opacity: var(--o);
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.5s cubic-bezier(.22, 1, .36, 1) var(--d);
+}
+.band-ink .bi-pulse {
+  fill: none; stroke: #0a0a0a; stroke-width: 1.6; stroke-linecap: round; opacity: 0;
+  stroke-dasharray: .05 .95; stroke-dashoffset: 1;
+}
+.band-ink .bi-node { fill: #0a0a0a; opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .6s ease 1.3s; }
+.band-in .band-ink .bi-line { stroke-dashoffset: 0; }
+.band-in .band-ink .bi-pulse { animation: bi-pulse var(--t) linear var(--d) infinite; }
+.band-in .band-ink .bi-node { opacity: .85; animation: bi-node 3.2s ease-in-out 1.9s infinite; }
+@keyframes bi-pulse { 0% { stroke-dashoffset: 1; opacity: 0; } 8% { opacity: .55; } 92% { opacity: .55; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes bi-node { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.7); opacity: .45; } }
+
+.st-open { opacity: .38; }
+
+.stagger > * {
+  opacity: 0; translate: 0 26px;
+  transition: opacity .75s cubic-bezier(.22, 1, .36, 1), translate .75s cubic-bezier(.22, 1, .36, 1), transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease, background-color .25s ease, border-color .25s ease;
+  transition-delay: calc(var(--i, 0) * 110ms + 180ms), calc(var(--i, 0) * 110ms + 180ms), 0s, 0s, 0s, 0s;
+}
+.band-in .stagger > * { opacity: 1; translate: 0 0; }
+.sp-fan.stagger > * { translate: 0 60px; scale: .94; transition-property: opacity, translate, scale, transform, box-shadow; }
+.band-in .sp-fan.stagger > * { scale: 1; }
+
+.band-live .sb-spark path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.65, 0, .35, 1) .6s; }
+.band-in .sb-spark path { stroke-dashoffset: 0; }
+.band-in .sb-orb { position: relative; }
+.band-in .sb-orb::after {
+  content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid #0a0a0a;
+  animation: sb-ripple 3.4s cubic-bezier(.22, 1, .36, 1) 1.2s infinite; opacity: 0;
+}
+@keyframes sb-ripple { 0% { transform: scale(.4); opacity: .5; } 100% { transform: scale(1.45); opacity: 0; } }
+
+/* the four lifecycle steps are joined by one ink line that draws from Model to Server */
+.band-live .lifecycle-flow { position: relative; }
+.band-live .lifecycle-flow::before {
+  content: ""; position: absolute; left: 4%; right: 4%; top: 50%; height: 1.5px; background: #0a0a0a; z-index: -1;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.6s cubic-bezier(.65, 0, .35, 1) .5s;
+}
+.band-in .lifecycle-flow::before { transform: scaleX(1); }
+
+@media (max-width: 1120px) { .band-live .lifecycle-flow::before { display: none; } }
+@media (max-width: 720px) {
+  .band-ink .bi-line { opacity: calc(var(--o) * .7); }
+  .band-live .lifecycle-flow::before { display: block; left: 50%; right: auto; top: 4%; bottom: 4%; width: 1.5px; height: auto; transform: scaleY(0); transform-origin: 50% 0; }
+  .band-in .lifecycle-flow::before { transform: scaleY(1); }
 }
