@@ -111,3 +111,7 @@ body.home-editorial .ed-bar:is(.on-dark, .on-edge) .ed-nav a { color: #fff; }
 .story.arriving .story-ink { -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }
 /* the story ends on the benchmarks band's paper, so no rule between them */
 .story + .scene-hold > .scene { border-top: 0; }
+/* the story sits above the first scene, which tucks under its last part (bands.js) */
+.story { z-index: 2; }
+.scene-hold { position: relative; z-index: 1; }
+.story.handoff { background: transparent; }

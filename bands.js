@@ -216,13 +216,21 @@
     return { band: band, hold: hold, field: field(band, i), play: play, t0: null, pinned: false, first: i === 0 };
   });
 
+  // the first scene tucks under the last part of the story (story.js fades its stage away to reveal it), so the
+  // dark Studio scene hands straight over to it with no page in between
+  var TUCK = 1.4, stage = story.querySelector(".story-stage");
   function layout() {
     var vh = window.innerHeight;
     scenes.forEach(function (s) {
-      s.hold.style.height = "";
+      s.hold.style.height = ""; s.hold.style.marginTop = "";
       s.band.classList.remove("is-pinned");
       s.pinned = s.band.offsetHeight <= vh + 2;
-      if (s.pinned) { s.band.classList.add("is-pinned"); s.hold.style.height = (s.band.offsetHeight + vh * HOLD) + "px"; }
+      // a scene that holds still tucks deeper, so it is already settled when the stage fades; a taller one just enough
+      // that its top meets the top of the screen as the story ends
+      var tuck = s.first && story.classList.contains("is-live") ? (s.pinned ? TUCK : 1) : 0;
+      if (s.pinned) { s.band.classList.add("is-pinned"); s.hold.style.height = (s.band.offsetHeight + vh * (HOLD + tuck)) + "px"; }
+      if (tuck) s.hold.style.marginTop = (-vh * tuck) + "px";
+      if (s.first) story.classList.toggle("handoff", tuck);
       if (s.field) s.field.layout();
     });
   }
@@ -248,10 +256,10 @@
       any = true;
       // a scene that fits starts once it has settled at the top; a taller one once its top is a third of the way up
       var ready = s.pinned ? hr.top <= vh * .04 : hr.top < vh * .33;
+      if (s.first && story.classList.contains("handoff")) ready = hr.top <= 2 && parseFloat(stage.style.opacity || "1") < .45;
       if (s.t0 === null && ready) start(s, now);
       var phase = s.pinned ? Math.max(0, Math.min(1, -hr.top / Math.max(1, hr.height - vh))) : 0;
-      // the first scene's strings carry straight on from the story's closing lines, so they are there at once
-      var appear = s.first ? 1 : s.t0 === null ? 0 : ease((now - s.t0) / 2200);
+      var appear = s.t0 === null ? 0 : ease((now - s.t0) / 2200);
       if (s.field) s.field.draw(time, appear, phase);
     });
     if (any) raf = requestAnimationFrame(frame);

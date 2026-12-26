@@ -251,19 +251,20 @@
     };
   }
   var K = {
-    morph: track([.3, 1.9, 3.3, 4.9, 6.1, 7.05, 7.45, 8.15, 10.2, 11.1], [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]),
+    morph: track([.3, 1.9, 3.3, 4.9, 6.1, 7.05, 7.45, 8.15], [0, 1, 1, 2, 2, 3, 3, 4]),
     engIn: track([1.75, 1.9], [0, 1]), engOut: track([3.2, 3.8], [0, 1]),
     platIn: track([4.6, 5], [0, 1]), platOut: track([6.05, 6.6], [0, 1]),
     fanX: track([1, 3.6], [.8, .66]), fanSpread: track([1, 3.4], [1.3, 1.5]),
     twist: track([3.6, 5.1, 6.1], [.7, 2.7, 2.88]), ring: track([4.9, 6.1, 6.8], [1, 1.06, .15]),
     tubeS: track([6.4, 7, 7.5, 8.1], [.8, 1, 1.3, 1.7]), tubeZ: track([6.5, 7, 7.5, 8.1], [0, .3, 1.2, 2.1]),
     tubeX: track([6.8, 8.2], [0, .35]),
-    irisIn: track([7.9, 9.4], [.004, .05]), irisOut: track([7.8, 8.4, 9.5], [.12, .7, 1.75]), irisTilt: track([8, 9.6], [.2, .75]),
+    irisIn: track([7.9, 9.4, 10.1, 10.9], [.004, .05, .05, .008]), irisOut: track([7.8, 8.4, 9.5, 10.1, 10.9], [.12, .7, 1.75, 1.75, .03]), irisTilt: track([8, 9.6], [.2, .75]),
     irisY: track([8.1, 9.5], [0, 1]),
-    // the close: the Studio lifts away, the iris shuts back to white, its strands become the next band's strings
+    // the close: the Studio lifts away, the iris shuts and gathers its strands into one point, then the stage fades
+    // and the benchmarks scene, already waiting underneath (bands.js), shows through and plays its entrance
     open: track([7.8, 8.1, 8.6, 10.1, 10.9], [0, .22, 1, 1, 0]),
     studio: track([8.3, 9.5], [0, 1]), studioOut: track([9.95, 10.6], [0, 1]),
-    slide: track([10.9, 11.6], [0, .45]), paper: track([10.7, 11.4], [0, 1])
+    slide: track([10, 11], [0, 0]), paper: track([10.5, 11], [0, 1]), fade: track([10.95, 11.5], [0, 1])
   };
 
   /* ---------- text ---------- */
@@ -375,9 +376,12 @@
     studio.style.opacity = (Math.min(1, up * 2.5) * (1 - away)).toFixed(3);
     studio.style.transform = "perspective(1400px) translateY(" + ((1 - up) * H * .6 - away * H * .3).toFixed(1) + "px) rotateX(" + ((1 - up) * 46).toFixed(2) + "deg) scale(" + (1 - away * .08).toFixed(3) + ")";
 
+    var fade = story.classList.contains("handoff") ? K.fade(s) : 0;
+    stage.style.opacity = (1 - fade).toFixed(3);
+    stage.style.visibility = fade > .995 ? "hidden" : "visible";
     var open = K.open(s), eye = (studioTop + .02) * K.irisY(s) + .05 * (1 - K.irisY(s));
     if (bar) {
-      var sr = story.getBoundingClientRect(), inside = sr.top < 60 && sr.bottom > 60;
+      var sr = story.getBoundingClientRect(), inside = sr.top < 60 && sr.bottom > 60 && fade < .5;
       bar.classList.toggle("in-story", inside);
       bar.classList.toggle("on-dark", open >= 1 && inside);
       bar.classList.toggle("on-edge", open > 0 && open < 1 && inside);
