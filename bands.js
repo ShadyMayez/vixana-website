@@ -1,8 +1,10 @@
-// Motion for the home page's bands below the scroll story, so they speak the same language as the hero and the story:
-//   - fine ink strands sweep in from the band's outer edge and gather at its heading (many in, one out), then a dark
-//     pulse keeps travelling along a few of them;
-//   - headings settle letter by letter, like the story's lines;
-//   - numbers count up, the sparkline draws itself, and cards rise one after another.
+// The six bands below the scroll story, each made a scene of its own, like the hero and the story:
+//   - the scene waits for the visitor: it fills the screen and, where it fits, holds still for a moment (sticky) while
+//     its entrance plays;
+//   - behind it, a field of fine parallel strings (the same art as the last band's background) draws itself in and keeps
+//     moving with a flow of its own: a climb for the benchmarks, a stream through four stations for the lifecycle, a
+//     funnel for the method, a fan for the hardware, ripples for the download, a slow drift for the questions;
+//   - the heading settles letter by letter, the text and cards come in from the sides, numbers count up.
 // Runs only where motion is welcome (the .motion class set in the page head); otherwise the bands stay as they are.
 (function () {
   "use strict";
@@ -10,60 +12,126 @@
   var root = document.documentElement;
   if (!root.classList.contains("motion") || !window.IntersectionObserver) return;
   var story = document.querySelector(".story");
-  var bands = Array.prototype.filter.call(document.querySelectorAll("main > section"), function (s) {
+  var bands = Array.prototype.filter.call(document.querySelectorAll("main > section.sp-band"), function (s) {
     return story && (story.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING);
   });
   if (!bands.length) return;
 
-  var NS = "http://www.w3.org/2000/svg";
   var GLYPHS = "abcdefghkmnoprstuvxyz0123456789";
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
 
-  function random(seed) {   // fixed, so every visit draws the same composition
-    return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  /* ---------- the string fields (drawn only while on screen) ---------- */
+  // y + F(x, y) = k * gap draws string k; each scene has its own F. Strings are antialiased in screen space (fwidth).
+  var FLOWS = [
+    // 0 benchmarks: strings climb to the right, like the accuracy curve, with a slow swell passing through
+    "f = -H * .2 * u * u * (1. - .35 * v) + 34. * sin(u * 5. + v * 3. - t * .35) + 80. * bump(p, vec2(.66 + .05 * sin(t * .2), .38), .2);",
+    // 1 lifecycle: one stream, pinched at the gaps between the four steps, with a wave running from Model to Server
+    "float yc = H * .66; f = (y - yc) * .75 * (bx(u - .25, .045) + bx(u - .5, .045) + bx(u - .75, .045)) + 16. * sin(u * 16. - t * 1.1 + v * 4.);",
+    // 2 method: noisy strings on the left are drawn through a funnel and leave it calm and parallel
+    "f = (y - H * .5) * 1.25 * bx(u - .48, .16) + (1. - smoothstep(.3, .5, u)) * 38. * sin(u * 11. + v * 9. - t * .7);",
+    // 3 hardware: the strings fan out from the bottom left, breathing, like the fanned cards
+    "f = -(y - H * 1.05) * .62 * smoothstep(0., 1., u) * (1. + .08 * sin(t * .4)) + 20. * sin(u * 4. + v * 2. - t * .3);",
+    // 4 download: ripples spread from two points and cross, like the last band's art
+    "vec2 q = p * vec2(A, 1.); f = 26. * sin(length(q - vec2(.5 * A, .3)) * 22. - t * 1.1) * exp(-length(q - vec2(.5 * A, .3)) * 1.1) + 22. * sin(length(q - vec2(.15 * A, .85)) * 16. - t * .8);",
+    // 5 questions: a slow drift, two waves and a soft hill that wanders
+    "f = 64. * sin(2.2 * u + 1.4 * v + t * .18) + 30. * sin(5.1 * u - 2.3 * v - t * .27) + 76. * bump(p, vec2(.22 + .1 * sin(t * .1), .58), .26);"
+  ];
+  function shader(flow) {
+    return `#version 300 es
+    precision highp float;
+    uniform vec2 uSize; uniform float uT, uAppear, uGap, uInk, uDpr, uFromRight; uniform vec4 uVeil;
+    out vec4 o;
+    float bump(vec2 p, vec2 c, float r) { vec2 d = p - c; return exp(-dot(d, d) / (r * r)); }
+    float bx(float d, float r) { return exp(-d * d / (r * r)); }
+    float hash(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+    void main() {
+      vec2 px = vec2(gl_FragCoord.x, uSize.y * uDpr - gl_FragCoord.y) / uDpr;   // css pixels, y down
+      float W = uSize.x, H = uSize.y, A = W / H, x = px.x, y = px.y, u = x / W, v = y / H, t = uT, f = 0.;
+      vec2 p = vec2(u, v);
+      ${flow}
+      float ph = (y + f) / uGap;
+      float d = (.5 - abs(fract(ph) - .5)) / max(fwidth(ph), 1e-4);          // device pixels to the nearest string
+      float line = 1. - smoothstep(.4 * uDpr, 1.3 * uDpr, d);
+      // strings draw themselves in along x, each a little after its neighbour
+      float k = floor(ph + .5), s = uFromRight > .5 ? 1. - u : u;
+      float shown = smoothstep(0., .04, uAppear * 1.35 - hash(k) * .35 - s);
+      float edge = smoothstep(0., .1, v) * smoothstep(1., .9, v);
+      vec2 dv = (px - uVeil.xy) / uVeil.zw;
+      float veil = 1. - .72 * exp(-dot(dv, dv));                              // lighter behind the words
+      o = vec4(0., 0., 0., line * shown * edge * veil * uInk);
+    }`;
+  }
+  var VS = `#version 300 es
+  void main() { vec2 v = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(v * 2. - 1., 0., 1.); }`;
+
+  // one WebGL2 context for all six fields: each visible scene is drawn into it, then copied onto the scene's own canvas
+  var GL = null;
+  function shared() {
+    if (GL !== null) return GL;
+    var c = document.createElement("canvas");
+    var gl = c.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
+    if (!gl) return (GL = false);
+    // shaders compile in the background where the browser can (KHR_parallel_shader_compile), so scrolling never waits
+    var par = gl.getExtension("KHR_parallel_shader_compile");
+    var progs = FLOWS.map(function (flow) {
+      var p = gl.createProgram();
+      [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, shader(flow)]].forEach(function (x) {
+        var s = gl.createShader(x[0]); gl.shaderSource(s, x[1]); gl.compileShader(s); gl.attachShader(p, s);
+      });
+      gl.linkProgram(p);
+      return { p: p, state: 0 };   // 0 compiling, 1 ready, -1 failed
+    });
+    gl.bindVertexArray(gl.createVertexArray());
+    return (GL = { c: c, gl: gl, progs: progs, par: par });
+  }
+  function ready(G, U) {
+    if (U.state) return U.state > 0;
+    var gl = G.gl;
+    if (G.par && !gl.getProgramParameter(U.p, G.par.COMPLETION_STATUS_KHR)) return false;
+    if (!gl.getProgramParameter(U.p, gl.LINK_STATUS)) {
+      console.error("bands.js:", gl.getProgramInfoLog(U.p), gl.getAttachedShaders(U.p).map(function (s) { return gl.getShaderInfoLog(s); }).join("\n"));
+      U.state = -1; return false;
+    }
+    ["uSize", "uT", "uAppear", "uGap", "uInk", "uDpr", "uVeil", "uFromRight"].forEach(function (n) { U[n] = gl.getUniformLocation(U.p, n); });
+    U.state = 1; return true;
   }
 
-  /* ---------- ink strands into each heading ---------- */
-  function strands(band, i) {
-    var title = band.querySelector(".sp-title");
-    if (!title || band.classList.contains("ed-has-art")) return null;   // the last band has its own strings
-    var svg = document.createElementNS(NS, "svg");
-    svg.setAttribute("class", "band-ink");
-    svg.setAttribute("aria-hidden", "true");
-    band.insertBefore(svg, band.firstChild);
-    var rand = random(7919 * (i + 3));
-    var spec = [], n = 13;
-    for (var k = 0; k < n; k++) spec.push({ a: rand(), b: rand(), c: rand(), d: rand(), pulse: k % 4 === 1 });
-
-    function draw() {
-      var W = band.clientWidth, H = band.clientHeight;
-      if (!W || !H) return;
-      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
-      // measure the heading's first line of text, not its block, so centred headings meet at their first letter
-      var range = document.createRange(); range.selectNodeContents(title);
-      var br = band.getBoundingClientRect(), tr = range.getClientRects()[0] || title.getBoundingClientRect();
-      var centred = Math.abs((tr.left + tr.right) / 2 - (br.left + br.right) / 2) < W * 0.08;
-      // the strands come from the side away from the heading and meet just before its first letter
-      var fromLeft = centred ? i % 2 === 0 : (tr.left - br.left) > W * 0.35;
-      var nx = centred ? (fromLeft ? tr.left - br.left - 26 : tr.right - br.left + 26) : (fromLeft ? tr.left - br.left - 30 : tr.right - br.left + 30);
-      var ny = tr.top - br.top + tr.height * 0.5;
-      var html = "";
-      spec.forEach(function (s) {
-        var sx = fromLeft ? -40 : W + 40;
-        // above a centred heading the content sits below it, so its strands stay in the band's upper part
-        var sy = centred ? H * 0.02 + (Math.min(H, ny + 140) - H * 0.02) * s.a : H * (0.02 + 0.96 * s.a);
-        var c1x = sx + (fromLeft ? 1 : -1) * W * (0.18 + 0.22 * s.b), c1y = sy + (s.c - 0.5) * H * 0.3;
-        var c2x = nx + (fromLeft ? -1 : 1) * W * (0.12 + 0.16 * s.d), c2y = ny + (sy - ny) * (0.08 + 0.2 * s.c);
-        var d = "M" + sx.toFixed(1) + " " + sy.toFixed(1) + "C" + c1x.toFixed(1) + " " + c1y.toFixed(1) + " " +
-          c2x.toFixed(1) + " " + c2y.toFixed(1) + " " + nx.toFixed(1) + " " + ny.toFixed(1);
-        var o = (0.16 + 0.3 * s.b).toFixed(2), w = (0.6 + 0.7 * s.d).toFixed(2), delay = (s.a * 0.5).toFixed(2);
-        html += '<path class="bi-line" pathLength="1" d="' + d + '" style="--o:' + o + ";--w:" + w + ";--d:" + delay + 's"/>';
-        if (s.pulse) html += '<path class="bi-pulse" pathLength="1" d="' + d + '" style="--d:' + (1.6 + s.c * 3).toFixed(2) + "s;--t:" + (4.5 + s.d * 3).toFixed(2) + 's"/>';
-      });
-      html += '<circle class="bi-node" cx="' + nx.toFixed(1) + '" cy="' + ny.toFixed(1) + '" r="3"/>';
-      svg.innerHTML = html;
-    }
-    draw();
-    return draw;
+  function field(band, idx) {
+    var canvas = document.createElement("canvas");
+    canvas.className = "scene-strings";
+    canvas.setAttribute("aria-hidden", "true");
+    band.insertBefore(canvas, band.firstChild);
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, dpr = 1, veil = [0, 0, 1, 1];
+    var ink = band.classList.contains("sp-paper") ? .2 : .17;
+    return {
+      layout: function () {
+        W = band.clientWidth; H = band.clientHeight; dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+        var head = band.querySelector(".sp-text, .ed-center-head, .lifecycle-head");
+        if (head) {
+          var b = band.getBoundingClientRect(), r = head.getBoundingClientRect();
+          veil = [(r.left + r.right) / 2 - b.left, (r.top + r.bottom) / 2 - b.top, r.width * .62 + 40, r.height * .62 + 40];
+        }
+      },
+      draw: function (time, appear, phase) {
+        var G = shared();
+        if (!G || !W || G.gl.isContextLost()) return;
+        var U = G.progs[idx % FLOWS.length], gl = G.gl;
+        if (!ready(G, U)) return;
+        var w = canvas.width, h = canvas.height;
+        if (G.c.width < w || G.c.height < h) { G.c.width = Math.max(G.c.width, w); G.c.height = Math.max(G.c.height, h); }
+        gl.useProgram(U.p);
+        gl.viewport(0, 0, w, h);
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.uSize, W, H); gl.uniform1f(U.uT, time + phase * 5); gl.uniform1f(U.uAppear, appear);
+        gl.uniform1f(U.uGap, W < 700 ? 8 : 9); gl.uniform1f(U.uInk, ink); gl.uniform1f(U.uDpr, dpr);
+        gl.uniform4f(U.uVeil, veil[0], veil[1], veil[2], veil[3]); gl.uniform1f(U.uFromRight, idx % 2);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        ctx.clearRect(0, 0, w, h);
+        ctx.drawImage(G.c, 0, G.c.height - h, w, h, 0, 0, w, h);   // GL draws from the bottom left
+      }
+    };
   }
 
   /* ---------- headings settle letter by letter ---------- */
@@ -82,7 +150,8 @@
       lines.push({ el: ln, text: p.trim(), n: -1 });
     });
     return function play() {
-      var t0 = performance.now();
+      var t0 = performance.now() + 250;
+      lines.forEach(function (l) { l.n = -1; });
       (function tick(now) {
         var done = true;
         lines.forEach(function (l, i) {
@@ -98,7 +167,7 @@
           l.el.appendChild(rest);
         });
         if (!done) requestAnimationFrame(tick);
-      })(t0);
+      })(performance.now());
     };
   }
 
@@ -109,25 +178,29 @@
     if (!nums.length) return null;
     el.setAttribute("aria-label", text);
     return function play() {
-      var t0 = performance.now(), dur = 1500;
+      var t0 = performance.now() + 400, dur = 1500;
       (function tick(now) {
-        var x = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - x, 3), out = "", pos = 0;
+        var x = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - x, 3), out = "", pos = 0;
         nums.forEach(function (n) {
           out += text.slice(pos, n.at) + (n.v * e).toFixed(n.dp);
           pos = n.at + n.len;
         });
         el.textContent = out + text.slice(pos);
         if (x < 1) requestAnimationFrame(tick);
-      })(t0);
+      })(performance.now());
     };
   }
 
-  /* ---------- wire up ---------- */
-  var redraws = [];
-  bands.forEach(function (band, i) {
-    band.classList.add("band-live");
-    var redraw = strands(band, i);
-    if (redraw) redraws.push(redraw);
+  /* ---------- scenes ---------- */
+  var HOLD = .55;   // extra scroll, in screen heights, while a scene that fits stays put
+  var scenes = bands.map(function (band, i) {
+    var hold = document.createElement("div");
+    hold.className = "scene-hold";
+    band.parentNode.insertBefore(hold, band);
+    hold.appendChild(band);
+    band.classList.add("scene");
+    var wrap = band.querySelector("[data-reveal]");
+    if (wrap) { wrap.removeAttribute("data-reveal"); wrap.classList.add("is-visible"); }
     var title = band.querySelector(".sp-title"), play = [];
     var settle = title && settler(title);
     if (settle) play.push(settle);
@@ -140,21 +213,58 @@
     });
     var spark = band.querySelector(".sb-spark path");
     if (spark) spark.setAttribute("pathLength", "1");
-    var seen = new IntersectionObserver(function (es) {
-      if (!es[es.length - 1].isIntersecting) return;
-      seen.disconnect();
-      band.classList.add("band-in");
-      play.forEach(function (f) { f(); });
-    }, { threshold: 0.18 });
-    seen.observe(band);
+    return { band: band, hold: hold, field: field(band, i), play: play, t0: null, pinned: false };
   });
 
-  var queued = 0;
-  function relayout() {
-    if (queued) return;
-    queued = requestAnimationFrame(function () { queued = 0; redraws.forEach(function (f) { f(); }); });
+  function layout() {
+    var vh = window.innerHeight;
+    scenes.forEach(function (s) {
+      s.hold.style.height = "";
+      s.band.classList.remove("is-pinned");
+      s.pinned = s.band.offsetHeight <= vh + 2;
+      if (s.pinned) { s.band.classList.add("is-pinned"); s.hold.style.height = (s.band.offsetHeight + vh * HOLD) + "px"; }
+      if (s.field) s.field.layout();
+    });
   }
-  window.addEventListener("resize", relayout);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-  window.addEventListener("load", relayout);
+
+  function start(s, now) {
+    s.t0 = now;
+    s.band.classList.add("scene-in");
+    s.play.forEach(function (f) { f(); });
+  }
+  function reset(s) {
+    s.t0 = null;
+    s.band.classList.remove("scene-in");
+  }
+
+  var raf = 0;
+  function frame(now) {
+    raf = 0;
+    var vh = window.innerHeight, any = false, time = now / 1000 % 3600;
+    scenes.forEach(function (s) {
+      var hr = s.hold.getBoundingClientRect();
+      if (hr.top > vh) { if (s.t0 !== null) reset(s); return; }   // below the screen: ready to play again
+      if (hr.bottom < -50) return;
+      any = true;
+      // a scene that fits starts once it has settled at the top; a taller one once its top is a third of the way up
+      var ready = s.pinned ? hr.top <= vh * .04 : hr.top < vh * .33;
+      if (s.t0 === null && ready) start(s, now);
+      var phase = s.pinned ? Math.max(0, Math.min(1, -hr.top / Math.max(1, hr.height - vh))) : 0;
+      if (s.field) s.field.draw(time, s.t0 === null ? 0 : ease((now - s.t0) / 2200), phase);
+    });
+    if (any) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  layout();
+  setTimeout(shared, 600);   // start compiling the six fields soon after the page appears
+  window.addEventListener("scroll", wake, { passive: true });
+  var queued = 0;
+  window.addEventListener("resize", function () {
+    if (queued) return;
+    queued = requestAnimationFrame(function () { queued = 0; layout(); wake(); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); wake(); });
+  window.addEventListener("load", function () { layout(); wake(); });
+  wake();
 })();
