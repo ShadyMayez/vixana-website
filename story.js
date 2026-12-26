@@ -33,6 +33,7 @@
   uniform vec4 uGlass;             // centre y, ring radius, twist, half length
   uniform vec4 uTube;              // scale, push towards the camera, x, y
   uniform vec4 uIris;              // centre y, inner radius, outer radius, tilt
+  uniform float uSlide;            // the closing lines slide down by this much
   const float D = 3.2, TAU = 6.2831853;
 
   vec3 shape(int k, float t, float u) {
@@ -80,6 +81,11 @@
       c.z += r * sin(ph);
       return vec3(c.xy * uTube.x + uTube.zw, c.z * uTube.x + uTube.y);
     }
+    if (k == 5) {                  // closing: a few clear parallel strings that climb to the right, like the next band's
+      float s = t, y0 = (u * 2. - 1.) * 1.12;
+      float y = y0 + .32 * s * s * (1. - .3 * (y0 + 1.)) + .025 * sin(s * 5. + y0 * 3. - uTime * .35) - uSlide;
+      return vec3(mix(-uA * 1.15, uA * 1.15, s), y, 0.);
+    }
     float ph = u * TAU + .5 * t + uTime * .05;   // the iris
     float r = mix(uIris.y, uIris.z * (.55 + .5 * aS.w), t) + .012 * sin(uTime * .8 + aR.y * TAU) * t;
     return vec3(cos(ph) * r, uIris.x + sin(ph) * r * cos(uIris.w), sin(ph) * r * sin(uIris.w));
@@ -90,6 +96,7 @@
     if (k == 1) return .5 * mix(.09, 1., smoothstep(.13, .42, t)) * (1. - smoothstep(.93, 1., t)) * mix(1., .75, t);
     if (k == 2) return .34;
     if (k == 3) { float c = cos(u * TAU + t * 5. + uTime * .25); return mix(.035, .3, c * c * c * c); }
+    if (k == 5) return mod(floor(u * uN + .5), 7.) < .5 ? .22 : 0.;   // one strand in seven: fewer, clearer, light like the next band's strings
     return .62 * pow(1. - t, 1.3);
   }
 
@@ -161,7 +168,7 @@
     o = vec4(s);
   }`;
   var FINAL_FS = `#version 300 es
-  precision highp float; in vec2 v; uniform sampler2D uTex, uB1, uB2; uniform float uA, uInv, uOpen, uTurn, uClear;
+  precision highp float; in vec2 v; uniform sampler2D uTex, uB1, uB2; uniform float uA, uInv, uOpen, uTurn, uClear, uPaper;
   uniform vec2 uEye; out vec4 o;
   void main() {
     float d = texture(uTex, v).r, b1 = texture(uB1, v).r, b2 = texture(uB2, v).r;
@@ -176,7 +183,7 @@
     float glow = 1. - exp(-(d + b1 * .5 + b2 * .7) * uInv);
     float c = mix(1. - ink * .97, glow, dark);
     c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.;
-    o = vec4(vec3(c), 1.);
+    o = vec4(vec3(c) * mix(vec3(1.), vec3(.957, .953, .937), uPaper), 1.);   // ends on the next band's paper
   }`;
 
   function program(vs, fs) {
@@ -244,7 +251,7 @@
     };
   }
   var K = {
-    morph: track([.3, 1.9, 3.3, 4.9, 6.1, 7.05, 7.45, 8.15], [0, 1, 1, 2, 2, 3, 3, 4]),
+    morph: track([.3, 1.9, 3.3, 4.9, 6.1, 7.05, 7.45, 8.15, 10.2, 11.1], [0, 1, 1, 2, 2, 3, 3, 4, 4, 5]),
     engIn: track([1.75, 1.9], [0, 1]), engOut: track([3.2, 3.8], [0, 1]),
     platIn: track([4.6, 5], [0, 1]), platOut: track([6.05, 6.6], [0, 1]),
     fanX: track([1, 3.6], [.8, .66]), fanSpread: track([1, 3.4], [1.3, 1.5]),
@@ -253,8 +260,10 @@
     tubeX: track([6.8, 8.2], [0, .35]),
     irisIn: track([7.9, 9.4], [.004, .05]), irisOut: track([7.8, 8.4, 9.5], [.12, .7, 1.75]), irisTilt: track([8, 9.6], [.2, .75]),
     irisY: track([8.1, 9.5], [0, 1]),
-    open: track([7.8, 8.1, 8.6], [0, .22, 1]),
-    studio: track([8.3, 9.5], [0, 1])
+    // the close: the Studio lifts away, the iris shuts back to white, its strands become the next band's strings
+    open: track([7.8, 8.1, 8.6, 10.1, 10.9], [0, .22, 1, 1, 0]),
+    studio: track([8.3, 9.5], [0, 1]), studioOut: track([9.95, 10.6], [0, 1]),
+    slide: track([10.9, 11.6], [0, .45]), paper: track([10.7, 11.4], [0, 1])
   };
 
   /* ---------- text ---------- */
@@ -319,12 +328,12 @@
   function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
   var pos = null, last = 0, born = null, visible = false, raf = 0, slow = 0, frames = 0;
   // the timeline runs 0..10, but the story now opens on the brush, which the old timeline reached at START
-  var START = 1.9;
+  var START = 1.9, END = 11.6;
   function progress() {
     var r = story.getBoundingClientRect(), len = r.height - H;
     return Math.max(0, Math.min(1, -r.top / len));
   }
-  function goal() { return START + (10 - START) * progress(); }
+  function goal() { return START + (END - START) * progress(); }
   function blur(src, a, b) {
     gl.useProgram(P.blur.p);
     [[src, a, 1, 0], [a, b, 0, 1], [b, a, 1, 0], [a, b, 0, 1]].forEach(function (s) {
@@ -361,10 +370,10 @@
     var lift = 0;
     beat(beats.engine, K.engIn(s), K.engOut(s), H, now, words);
     beat(beats.platform, K.platIn(s), K.platOut(s), H, now);
-    var up = K.studio(s);
-    studio.style.visibility = up > .005 ? "visible" : "hidden";
-    studio.style.opacity = Math.min(1, up * 2.5).toFixed(3);
-    studio.style.transform = "perspective(1400px) translateY(" + ((1 - up) * H * .6).toFixed(1) + "px) rotateX(" + ((1 - up) * 46).toFixed(2) + "deg)";
+    var up = K.studio(s), away = K.studioOut(s);
+    studio.style.visibility = up > .005 && away < .995 ? "visible" : "hidden";
+    studio.style.opacity = (Math.min(1, up * 2.5) * (1 - away)).toFixed(3);
+    studio.style.transform = "perspective(1400px) translateY(" + ((1 - up) * H * .6 - away * H * .3).toFixed(1) + "px) rotateX(" + ((1 - up) * 46).toFixed(2) + "deg) scale(" + (1 - away * .08).toFixed(3) + ")";
 
     var open = K.open(s), eye = (studioTop + .02) * K.irisY(s) + .05 * (1 - K.irisY(s));
     if (bar) {
@@ -374,7 +383,7 @@
       bar.classList.toggle("on-edge", open > 0 && open < 1 && inside);
     }
 
-    var mo = K.morph(s), from = Math.min(3, Math.floor(mo)), mix = mo - from;
+    var mo = K.morph(s), from = Math.min(4, Math.floor(mo)), mix = mo - from;
     gl.bindVertexArray(vao);
     gl.bindFramebuffer(gl.FRAMEBUFFER, targets[0].f);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -392,6 +401,7 @@
       gl.uniform4f(u.uFan, A * K.fanX(s) + (narrow ? .06 : 0) + (1 - slide) * A * .55, narrow ? .3 : .02, narrow ? 1.15 : Math.min(.86 * A, 1.8), K.fanSpread(s) * (narrow ? .85 : 1));
       gl.uniform4f(u.uGlass, narrow ? .36 : .34, (narrow ? .42 : .66) * K.ring(s), K.twist(s), A * 1.25);
       gl.uniform4f(u.uTube, K.tubeS(s), K.tubeZ(s), K.tubeX(s), .05);
+      gl.uniform1f(u.uSlide, K.slide(s));
       gl.uniform4f(u.uIris, eye, K.irisIn(s) * (narrow ? .6 : 1), K.irisOut(s) * (narrow ? .6 : 1), K.irisTilt(s));
       if (i === 0) {
         gl.uniform1f(u.uSeg, SEG); gl.uniform1f(u.uWidth, narrow ? .85 : 1); gl.uniform1f(u.uDof, 5);
@@ -410,6 +420,7 @@
     gl.uniform1i(f.uTex, 0); gl.uniform1i(f.uB1, 1); gl.uniform1i(f.uB2, 2);
     gl.uniform1f(f.uA, A); gl.uniform1f(f.uInv, half ? 1 : 4);
     gl.uniform2f(f.uEye, 0, eye); gl.uniform1f(f.uOpen, open * (Math.hypot(A, 1 + Math.abs(eye)) * 1.08)); gl.uniform1f(f.uTurn, open * 1.4);
+    gl.uniform1f(f.uPaper, K.paper(s));
     gl.uniform1f(f.uClear, W <= 820 || narrow ? Math.min(K.engIn(s), 1 - K.engOut(s)) : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.activeTexture(gl.TEXTURE0);
@@ -434,7 +445,7 @@
   var PLACES = { "#studio": 2.6, "#who": 5.5 };
   function jump(hash, smooth) {
     var len = story.offsetHeight - H, top = story.getBoundingClientRect().top + window.scrollY;
-    var at = Math.max(0, (PLACES[hash] - START) / (10 - START));
+    var at = Math.max(0, (PLACES[hash] - START) / (END - START));
     window.scrollTo({ top: top + len * at, behavior: smooth ? "smooth" : "instant" });
   }
   document.addEventListener("click", function (e) {

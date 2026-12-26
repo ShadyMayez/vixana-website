@@ -213,7 +213,7 @@
     });
     var spark = band.querySelector(".sb-spark path");
     if (spark) spark.setAttribute("pathLength", "1");
-    return { band: band, hold: hold, field: field(band, i), play: play, t0: null, pinned: false };
+    return { band: band, hold: hold, field: field(band, i), play: play, t0: null, pinned: false, first: i === 0 };
   });
 
   function layout() {
@@ -250,7 +250,9 @@
       var ready = s.pinned ? hr.top <= vh * .04 : hr.top < vh * .33;
       if (s.t0 === null && ready) start(s, now);
       var phase = s.pinned ? Math.max(0, Math.min(1, -hr.top / Math.max(1, hr.height - vh))) : 0;
-      if (s.field) s.field.draw(time, s.t0 === null ? 0 : ease((now - s.t0) / 2200), phase);
+      // the first scene's strings carry straight on from the story's closing lines, so they are there at once
+      var appear = s.first ? 1 : s.t0 === null ? 0 : ease((now - s.t0) / 2200);
+      if (s.field) s.field.draw(time, appear, phase);
     });
     if (any) raf = requestAnimationFrame(frame);
   }
