@@ -111,3 +111,8 @@ body.home-editorial .ed-bar:is(.on-dark, .on-edge) .ed-nav a { color: #fff; }
   .band-live .lifecycle-flow::before { display: block; left: 50%; right: auto; top: 4%; bottom: 4%; width: 1.5px; height: auto; transform: scaleY(0); transform-origin: 50% 0; }
   .band-in .lifecycle-flow::before { transform: scaleY(1); }
 }
+
+/* the hero's strings fade out before the hero ends, so the story below starts on clean white */
+.hero.ed-hero .hero-flow { -webkit-mask-image: linear-gradient(#000 62%, transparent 98%); mask-image: linear-gradient(#000 62%, transparent 98%); }
+.hero.ed-hero::before { -webkit-mask-image: linear-gradient(#000 55%, transparent 96%); mask-image: linear-gradient(#000 55%, transparent 96%); }
+.story.arriving .story-ink { -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); }

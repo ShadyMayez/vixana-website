@@ -108,9 +108,9 @@
   out float vX; out float vA;
   void main() {
     float u = (float(gl_InstanceID) + .5) / uN;
-    // on load each string draws itself from the edge of the screen into the V
+    // when the story arrives each strand grows out of the stem, so the brush opens from the right edge
     float drawn = clamp(uIntro * 1.5 - aR.y * .5, 0., 1.);
-    float t = mix(1. - drawn, 1., float(gl_VertexID >> 1) / uSeg);
+    float t = mix(0., drawn, float(gl_VertexID >> 1) / uSeg);
     float side = float(gl_VertexID & 1) * 2. - 1.;
     float m = strandMix(), e = .5 / uSeg;
     vec3 p = place(t, u, m);
@@ -142,7 +142,7 @@
     vec3 p = place(big ? .97 : .95 - .04 * aS.x, u, m);
     float k = D / max(D - p.z, .08);
     gl_PointSize = (big ? 26. + 60. * aR.y : 2.4 + 4.5 * aR.y * aR.y) * uDpr * k;
-    vA = fan * fan * (big ? .05 : .35 + .5 * aR.z) * (.75 + .25 * sin(uTime * 1.3 + aR.w * TAU));
+    vA = fan * fan * (big ? .05 : .35 + .5 * aR.z) * (.75 + .25 * sin(uTime * 1.3 + aR.w * TAU)) * smoothstep(.55, 1., uIntro);
     if (vA < .002) { gl_Position = vec4(2., 2., 0., 1.); return; }
     gl_Position = vec4(flatten_(p), 0., 1.);
   }`;
@@ -289,13 +289,14 @@
     });
     if (done) b.t0 = null;
   }
-  function beat(b, on, out, vh, now) {
-    var vis = Math.min(on, 1 - out);
-    if (on > .02 && !b.on) { b.on = true; b.t0 = now; b.lines.forEach(function (l) { l.n = -1; }); }
-    if (on <= .001) b.on = false;
+  function beat(b, on, out, vh, now, enter) {   // enter: 0..1, the first beat slides in from the left when the story arrives
+    if (enter === undefined) enter = 1;
+    var vis = Math.min(on, 1 - out) * Math.min(1, enter * 1.3);
+    if (on > .02 && enter > .02 && !b.on) { b.on = true; b.t0 = now; b.lines.forEach(function (l) { l.n = -1; }); }
+    if (on <= .001 || enter <= .001) b.on = false;
     b.el.style.visibility = vis > .01 ? "visible" : "hidden";
     b.el.style.opacity = vis.toFixed(3);
-    b.el.style.transform = "translateY(" + (-out * vh * .22).toFixed(1) + "px)";
+    b.el.style.transform = "translate(" + (-(1 - enter) * Math.min(W * .14, 160)).toFixed(1) + "px," + (-out * vh * .22).toFixed(1) + "px)";
     scramble(b, now);
   }
 
@@ -313,6 +314,9 @@
   }
 
   /* ---------- frame ---------- */
+  // the entrance is played on time, not scrubbed: it starts when the story is most of the way up the screen
+  var entered = null;
+  function ease(x) { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); }
   var pos = null, last = 0, born = null, visible = false, raf = 0, slow = 0, frames = 0;
   // the timeline runs 0..10, but the story now opens on the brush, which the old timeline reached at START
   var START = 1.9;
@@ -334,7 +338,13 @@
     raf = 0;
     if (!visible || !P) return;
     raf = requestAnimationFrame(frame);
-    if (born === null) { born = now; pos = goal(); if (progress() > .03) born = now - 9000; }
+    if (born === null) { born = now; pos = goal(); }
+    var top = story.getBoundingClientRect().top;
+    story.classList.toggle("arriving", top > 1);   // while it scrolls in, its top edge is soft (story.css)
+    if (entered === null && top < H * .55) entered = progress() > .03 ? now - 9000 : now;
+    if (entered !== null && top > H * .95) entered = null;   // back up in the hero: play it again next time
+    var since = entered === null ? 0 : now - entered;
+    var grow = ease(since / 1700), slide = ease((since - 150) / 1100), words = ease((since - 350) / 900);
     var dt = Math.min(now - (last || now), 100); last = now;
     var to = goal(); pos = to + (pos - to) * Math.exp(-dt / 150);
     if (Math.abs(pos - to) < .0005) pos = to;
@@ -349,7 +359,7 @@
 
     var s = pos, narrow = A < 1, x, time = now / 1000;
     var lift = 0;
-    beat(beats.engine, K.engIn(s), K.engOut(s), H, now);
+    beat(beats.engine, K.engIn(s), K.engOut(s), H, now, words);
     beat(beats.platform, K.platIn(s), K.platOut(s), H, now);
     var up = K.studio(s);
     studio.style.visibility = up > .005 ? "visible" : "hidden";
@@ -378,13 +388,12 @@
       gl.uniform2f(u.uRes, canvas.width, canvas.height);
       gl.uniform1f(u.uScale, half ? 1 : .25);
       gl.uniform4f(u.uV, V[0], V[1] + lift * 2, V[2], V[3]); gl.uniform2fv(u.uTines, tines);
-      gl.uniform4f(u.uFan, A * K.fanX(s) + (narrow ? .06 : 0), narrow ? .3 : .02, narrow ? 1.15 : Math.min(.86 * A, 1.8), K.fanSpread(s) * (narrow ? .85 : 1));
+      gl.uniform1f(u.uIntro, grow);
+      gl.uniform4f(u.uFan, A * K.fanX(s) + (narrow ? .06 : 0) + (1 - slide) * A * .55, narrow ? .3 : .02, narrow ? 1.15 : Math.min(.86 * A, 1.8), K.fanSpread(s) * (narrow ? .85 : 1));
       gl.uniform4f(u.uGlass, narrow ? .36 : .34, (narrow ? .42 : .66) * K.ring(s), K.twist(s), A * 1.25);
       gl.uniform4f(u.uTube, K.tubeS(s), K.tubeZ(s), K.tubeX(s), .05);
       gl.uniform4f(u.uIris, eye, K.irisIn(s) * (narrow ? .6 : 1), K.irisOut(s) * (narrow ? .6 : 1), K.irisTilt(s));
       if (i === 0) {
-        x = Math.min(1, (now - born) / 1500);
-        gl.uniform1f(u.uIntro, 1 - Math.pow(1 - x, 2.2));
         gl.uniform1f(u.uSeg, SEG); gl.uniform1f(u.uWidth, narrow ? .85 : 1); gl.uniform1f(u.uDof, 5);
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (SEG + 1) * 2, strands);
       } else if (from <= 1) gl.drawArraysInstanced(gl.POINTS, 0, 1, strands);
